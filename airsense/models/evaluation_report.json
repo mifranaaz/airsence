@@ -1,0 +1,6897 @@
+{
+  "splits": {
+    "train": {
+      "range": "2015-01-01 to 2018-12-31",
+      "rows": 12810
+    },
+    "val": {
+      "range": "2019-01-01 to 2019-12-31",
+      "rows": 6936
+    },
+    "test": {
+      "range": "2020-01-01 to 2020-07-01",
+      "rows": 4291
+    }
+  },
+  "best_hyperparameters": {
+    "24h": {
+      "rf": {
+        "n_estimators": 180,
+        "min_samples_leaf": 8,
+        "max_features": 0.7,
+        "max_depth": null
+      },
+      "xgb": {
+        "subsample": 0.8,
+        "n_estimators": 500,
+        "max_depth": 4,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.75
+      }
+    },
+    "48h": {
+      "rf": {
+        "n_estimators": 180,
+        "min_samples_leaf": 8,
+        "max_features": 0.7,
+        "max_depth": null
+      },
+      "xgb": {
+        "subsample": 0.8,
+        "n_estimators": 500,
+        "max_depth": 4,
+        "learning_rate": 0.03,
+        "colsample_bytree": 0.75
+      }
+    }
+  },
+  "summary_tables": {
+    "24h": [
+      {
+        "model": "Persistence",
+        "val_2019": {
+          "n": 6936,
+          "mae": 26.72,
+          "rmse": 48.17,
+          "r2": 0.8301,
+          "mape_pct": 18.12,
+          "bucket_acc_pct": 71.35
+        },
+        "test_2020": {
+          "n": 4291,
+          "mae": 18.31,
+          "rmse": 33.24,
+          "r2": 0.807,
+          "mape_pct": 15.49,
+          "bucket_acc_pct": 77.51
+        }
+      },
+      {
+        "model": "Random Forest",
+        "val_2019": {
+          "n": 6936,
+          "mae": 21.3,
+          "rmse": 36.68,
+          "r2": 0.9015,
+          "mape_pct": 15.31,
+          "bucket_acc_pct": 75.56
+        },
+        "test_2020": {
+          "n": 4291,
+          "mae": 15.45,
+          "rmse": 25.92,
+          "r2": 0.8826,
+          "mape_pct": 15.63,
+          "bucket_acc_pct": 79.66
+        }
+      },
+      {
+        "model": "XGBoost",
+        "val_2019": {
+          "n": 6936,
+          "mae": 21.01,
+          "rmse": 37.04,
+          "r2": 0.8996,
+          "mape_pct": 14.79,
+          "bucket_acc_pct": 76.31
+        },
+        "test_2020": {
+          "n": 4291,
+          "mae": 15.7,
+          "rmse": 26.63,
+          "r2": 0.8761,
+          "mape_pct": 16.08,
+          "bucket_acc_pct": 79.28
+        }
+      },
+      {
+        "model": "LSTM",
+        "val_2019": {
+          "n": 6661,
+          "mae": 23.39,
+          "rmse": 37.65,
+          "r2": 0.8937,
+          "mape_pct": 17.97,
+          "bucket_acc_pct": 73.4
+        },
+        "test_2020": {
+          "n": 4053,
+          "mae": 20.54,
+          "rmse": 31.49,
+          "r2": 0.8162,
+          "mape_pct": 26.27,
+          "bucket_acc_pct": 70.52
+        }
+      }
+    ],
+    "48h": [
+      {
+        "model": "Persistence",
+        "val_2019": {
+          "n": 6936,
+          "mae": 37.85,
+          "rmse": 65.53,
+          "r2": 0.6835,
+          "mape_pct": 26.42,
+          "bucket_acc_pct": 62.28
+        },
+        "test_2020": {
+          "n": 4291,
+          "mae": 25.98,
+          "rmse": 46.02,
+          "r2": 0.6227,
+          "mape_pct": 22.82,
+          "bucket_acc_pct": 68.75
+        }
+      },
+      {
+        "model": "Random Forest",
+        "val_2019": {
+          "n": 6936,
+          "mae": 33.84,
+          "rmse": 53.95,
+          "r2": 0.7855,
+          "mape_pct": 25.71,
+          "bucket_acc_pct": 63.32
+        },
+        "test_2020": {
+          "n": 4291,
+          "mae": 24.25,
+          "rmse": 39.03,
+          "r2": 0.7286,
+          "mape_pct": 25.48,
+          "bucket_acc_pct": 67.96
+        }
+      },
+      {
+        "model": "XGBoost",
+        "val_2019": {
+          "n": 6936,
+          "mae": 32.65,
+          "rmse": 53.61,
+          "r2": 0.7882,
+          "mape_pct": 23.82,
+          "bucket_acc_pct": 64.94
+        },
+        "test_2020": {
+          "n": 4291,
+          "mae": 23.51,
+          "rmse": 38.52,
+          "r2": 0.7357,
+          "mape_pct": 24.51,
+          "bucket_acc_pct": 68.54
+        }
+      },
+      {
+        "model": "LSTM",
+        "val_2019": {
+          "n": 6661,
+          "mae": 35.89,
+          "rmse": 54.75,
+          "r2": 0.7754,
+          "mape_pct": 28.7,
+          "bucket_acc_pct": 61.48
+        },
+        "test_2020": {
+          "n": 4053,
+          "mae": 29.48,
+          "rmse": 45.08,
+          "r2": 0.6195,
+          "mape_pct": 39.56,
+          "bucket_acc_pct": 60.79
+        }
+      }
+    ]
+  },
+  "per_city_test_2020": [
+    {
+      "city": "Ahmedabad",
+      "n": 174,
+      "persistence_mae": 50.74,
+      "persistence_rmse": 87.4,
+      "persistence_r2": 0.6935,
+      "rf_mae": 42.72,
+      "rf_rmse": 68.84,
+      "rf_r2": 0.8098,
+      "xgboost_mae": 44.15,
+      "xgboost_rmse": 73.69,
+      "xgboost_r2": 0.7821,
+      "lstm_mae": 43.74,
+      "lstm_rmse": 72.47,
+      "lstm_r2": 0.7849
+    },
+    {
+      "city": "Aizawl",
+      "n": 103,
+      "persistence_mae": 4.83,
+      "persistence_rmse": 7.83,
+      "persistence_r2": 0.8391,
+      "rf_mae": 15.38,
+      "rf_rmse": 16.46,
+      "rf_r2": 0.2887,
+      "xgboost_mae": 18.84,
+      "xgboost_rmse": 20.09,
+      "xgboost_r2": -0.0594,
+      "lstm_mae": 60.72,
+      "lstm_rmse": 62.09,
+      "lstm_r2": -11.6063
+    },
+    {
+      "city": "Amaravati",
+      "n": 181,
+      "persistence_mae": 8.87,
+      "persistence_rmse": 13.24,
+      "persistence_r2": 0.7028,
+      "rf_mae": 9.64,
+      "rf_rmse": 12.77,
+      "rf_r2": 0.7232,
+      "xgboost_mae": 9.92,
+      "xgboost_rmse": 13.18,
+      "xgboost_r2": 0.7053,
+      "lstm_mae": 9.57,
+      "lstm_rmse": 13.25,
+      "lstm_r2": 0.7022
+    },
+    {
+      "city": "Amritsar",
+      "n": 170,
+      "persistence_mae": 22.11,
+      "persistence_rmse": 48.22,
+      "persistence_r2": -0.0959,
+      "rf_mae": 19.07,
+      "rf_rmse": 39.79,
+      "rf_r2": 0.2539,
+      "xgboost_mae": 17.91,
+      "xgboost_rmse": 38.68,
+      "xgboost_r2": 0.2947,
+      "lstm_mae": 21.28,
+      "lstm_rmse": 41.07,
+      "lstm_r2": 0.1588
+    },
+    {
+      "city": "Bengaluru",
+      "n": 181,
+      "persistence_mae": 7.67,
+      "persistence_rmse": 10.35,
+      "persistence_r2": 0.7137,
+      "rf_mae": 6.64,
+      "rf_rmse": 8.75,
+      "rf_r2": 0.7952,
+      "xgboost_mae": 6.26,
+      "xgboost_rmse": 8.27,
+      "xgboost_r2": 0.817,
+      "lstm_mae": 7.31,
+      "lstm_rmse": 9.4,
+      "lstm_r2": 0.7654
+    },
+    {
+      "city": "Bhopal",
+      "n": 165,
+      "persistence_mae": 15.76,
+      "persistence_rmse": 23.2,
+      "persistence_r2": 0.6281,
+      "rf_mae": 12.97,
+      "rf_rmse": 18.16,
+      "rf_r2": 0.772,
+      "xgboost_mae": 13.47,
+      "xgboost_rmse": 19.37,
+      "xgboost_r2": 0.7407,
+      "lstm_mae": 19.15,
+      "lstm_rmse": 25.9,
+      "lstm_r2": 0.4869
+    },
+    {
+      "city": "Brajrajnagar",
+      "n": 111,
+      "persistence_mae": 27.08,
+      "persistence_rmse": 35.66,
+      "persistence_r2": 0.3416,
+      "rf_mae": 21.69,
+      "rf_rmse": 29.35,
+      "rf_r2": 0.5539,
+      "xgboost_mae": 21.39,
+      "xgboost_rmse": 28.1,
+      "xgboost_r2": 0.591,
+      "lstm_mae": 25.89,
+      "lstm_rmse": 32.59,
+      "lstm_r2": 0.4869
+    },
+    {
+      "city": "Chandigarh",
+      "n": 181,
+      "persistence_mae": 12.57,
+      "persistence_rmse": 17.75,
+      "persistence_r2": 0.5405,
+      "rf_mae": 10.21,
+      "rf_rmse": 13.03,
+      "rf_r2": 0.7523,
+      "xgboost_mae": 10.92,
+      "xgboost_rmse": 13.2,
+      "xgboost_r2": 0.7458,
+      "lstm_mae": 13.78,
+      "lstm_rmse": 17.47,
+      "lstm_r2": 0.5505
+    },
+    {
+      "city": "Chennai",
+      "n": 181,
+      "persistence_mae": 10.81,
+      "persistence_rmse": 17.75,
+      "persistence_r2": 0.4164,
+      "rf_mae": 10.25,
+      "rf_rmse": 16.18,
+      "rf_r2": 0.5151,
+      "xgboost_mae": 9.9,
+      "xgboost_rmse": 16.28,
+      "xgboost_r2": 0.5086,
+      "lstm_mae": 12.35,
+      "lstm_rmse": 18.66,
+      "lstm_r2": 0.3612
+    },
+    {
+      "city": "Coimbatore",
+      "n": 160,
+      "persistence_mae": 6.41,
+      "persistence_rmse": 9.1,
+      "persistence_r2": 0.8058,
+      "rf_mae": 7.51,
+      "rf_rmse": 9.68,
+      "rf_r2": 0.7801,
+      "xgboost_mae": 7.38,
+      "xgboost_rmse": 9.68,
+      "xgboost_r2": 0.7801,
+      "lstm_mae": 8.82,
+      "lstm_rmse": 11.08,
+      "lstm_r2": 0.7132
+    },
+    {
+      "city": "Delhi",
+      "n": 181,
+      "persistence_mae": 29.41,
+      "persistence_rmse": 39.77,
+      "persistence_r2": 0.7943,
+      "rf_mae": 20.91,
+      "rf_rmse": 28.17,
+      "rf_r2": 0.8967,
+      "xgboost_mae": 20.71,
+      "xgboost_rmse": 28.61,
+      "xgboost_r2": 0.8935,
+      "lstm_mae": 22.57,
+      "lstm_rmse": 29.05,
+      "lstm_r2": 0.8694
+    },
+    {
+      "city": "Ernakulam",
+      "n": 150,
+      "persistence_mae": 6.07,
+      "persistence_rmse": 8.27,
+      "persistence_r2": 0.7194,
+      "rf_mae": 6.81,
+      "rf_rmse": 9.19,
+      "rf_r2": 0.6535,
+      "xgboost_mae": 7.12,
+      "xgboost_rmse": 9.1,
+      "xgboost_r2": 0.6603,
+      "lstm_mae": 11.64,
+      "lstm_rmse": 13.6,
+      "lstm_r2": 0.2634
+    },
+    {
+      "city": "Gurugram",
+      "n": 181,
+      "persistence_mae": 26.52,
+      "persistence_rmse": 37.94,
+      "persistence_r2": 0.643,
+      "rf_mae": 21.14,
+      "rf_rmse": 28.8,
+      "rf_r2": 0.7943,
+      "xgboost_mae": 22.0,
+      "xgboost_rmse": 29.8,
+      "xgboost_r2": 0.7799,
+      "lstm_mae": 24.25,
+      "lstm_rmse": 31.64,
+      "lstm_r2": 0.6624
+    },
+    {
+      "city": "Guwahati",
+      "n": 181,
+      "persistence_mae": 31.98,
+      "persistence_rmse": 51.12,
+      "persistence_r2": 0.8032,
+      "rf_mae": 21.69,
+      "rf_rmse": 33.36,
+      "rf_r2": 0.9162,
+      "xgboost_mae": 23.53,
+      "xgboost_rmse": 35.45,
+      "xgboost_r2": 0.9054,
+      "lstm_mae": 31.55,
+      "lstm_rmse": 40.31,
+      "lstm_r2": 0.8798
+    },
+    {
+      "city": "Hyderabad",
+      "n": 181,
+      "persistence_mae": 9.04,
+      "persistence_rmse": 12.41,
+      "persistence_r2": 0.7791,
+      "rf_mae": 8.07,
+      "rf_rmse": 10.23,
+      "rf_r2": 0.8497,
+      "xgboost_mae": 7.94,
+      "xgboost_rmse": 10.37,
+      "xgboost_r2": 0.8457,
+      "lstm_mae": 8.06,
+      "lstm_rmse": 10.32,
+      "lstm_r2": 0.8475
+    },
+    {
+      "city": "Jaipur",
+      "n": 181,
+      "persistence_mae": 13.22,
+      "persistence_rmse": 19.86,
+      "persistence_r2": 0.3541,
+      "rf_mae": 10.93,
+      "rf_rmse": 15.29,
+      "rf_r2": 0.6171,
+      "xgboost_mae": 10.55,
+      "xgboost_rmse": 14.44,
+      "xgboost_r2": 0.6586,
+      "lstm_mae": 13.67,
+      "lstm_rmse": 17.18,
+      "lstm_r2": 0.5143
+    },
+    {
+      "city": "Jorapokhar",
+      "n": 122,
+      "persistence_mae": 24.31,
+      "persistence_rmse": 34.04,
+      "persistence_r2": 0.3482,
+      "rf_mae": 17.96,
+      "rf_rmse": 23.74,
+      "rf_r2": 0.683,
+      "xgboost_mae": 18.01,
+      "xgboost_rmse": 24.38,
+      "xgboost_r2": 0.6657,
+      "lstm_mae": 24.54,
+      "lstm_rmse": 31.31,
+      "lstm_r2": 0.4813
+    },
+    {
+      "city": "Kochi",
+      "n": 152,
+      "persistence_mae": 11.32,
+      "persistence_rmse": 22.73,
+      "persistence_r2": 0.5017,
+      "rf_mae": 12.05,
+      "rf_rmse": 21.79,
+      "rf_r2": 0.5422,
+      "xgboost_mae": 11.6,
+      "xgboost_rmse": 21.42,
+      "xgboost_r2": 0.5576,
+      "lstm_mae": 13.97,
+      "lstm_rmse": 22.93,
+      "lstm_r2": 0.4813
+    },
+    {
+      "city": "Kolkata",
+      "n": 181,
+      "persistence_mae": 20.7,
+      "persistence_rmse": 31.54,
+      "persistence_r2": 0.8266,
+      "rf_mae": 16.84,
+      "rf_rmse": 24.46,
+      "rf_r2": 0.8957,
+      "xgboost_mae": 16.97,
+      "xgboost_rmse": 24.32,
+      "xgboost_r2": 0.8969,
+      "lstm_mae": 18.06,
+      "lstm_rmse": 25.45,
+      "lstm_r2": 0.8849
+    },
+    {
+      "city": "Lucknow",
+      "n": 181,
+      "persistence_mae": 33.61,
+      "persistence_rmse": 44.78,
+      "persistence_r2": 0.6939,
+      "rf_mae": 24.83,
+      "rf_rmse": 32.13,
+      "rf_r2": 0.8424,
+      "xgboost_mae": 24.6,
+      "xgboost_rmse": 31.86,
+      "xgboost_r2": 0.845,
+      "lstm_mae": 26.63,
+      "lstm_rmse": 33.42,
+      "lstm_r2": 0.8175
+    },
+    {
+      "city": "Mumbai",
+      "n": 181,
+      "persistence_mae": 14.52,
+      "persistence_rmse": 23.79,
+      "persistence_r2": 0.7987,
+      "rf_mae": 11.04,
+      "rf_rmse": 16.5,
+      "rf_r2": 0.9032,
+      "xgboost_mae": 11.71,
+      "xgboost_rmse": 17.58,
+      "xgboost_r2": 0.8902,
+      "lstm_mae": 16.06,
+      "lstm_rmse": 22.38,
+      "lstm_r2": 0.7959
+    },
+    {
+      "city": "Patna",
+      "n": 181,
+      "persistence_mae": 23.32,
+      "persistence_rmse": 34.65,
+      "persistence_r2": 0.7346,
+      "rf_mae": 19.81,
+      "rf_rmse": 28.78,
+      "rf_r2": 0.8169,
+      "xgboost_mae": 19.87,
+      "xgboost_rmse": 28.97,
+      "xgboost_r2": 0.8144,
+      "lstm_mae": 28.89,
+      "lstm_rmse": 37.87,
+      "lstm_r2": 0.6468
+    },
+    {
+      "city": "Shillong",
+      "n": 132,
+      "persistence_mae": 11.46,
+      "persistence_rmse": 15.49,
+      "persistence_r2": 0.7626,
+      "rf_mae": 11.98,
+      "rf_rmse": 14.66,
+      "rf_r2": 0.7873,
+      "xgboost_mae": 13.14,
+      "xgboost_rmse": 15.65,
+      "xgboost_r2": 0.7577,
+      "lstm_mae": 50.77,
+      "lstm_rmse": 54.61,
+      "lstm_r2": -1.7498
+    },
+    {
+      "city": "Talcher",
+      "n": 137,
+      "persistence_mae": 24.06,
+      "persistence_rmse": 36.85,
+      "persistence_r2": 0.8408,
+      "rf_mae": 20.41,
+      "rf_rmse": 29.69,
+      "rf_r2": 0.8966,
+      "xgboost_mae": 20.69,
+      "xgboost_rmse": 29.45,
+      "xgboost_r2": 0.8983,
+      "lstm_mae": 27.02,
+      "lstm_rmse": 36.31,
+      "lstm_r2": 0.8546
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "n": 181,
+      "persistence_mae": 7.69,
+      "persistence_rmse": 16.93,
+      "persistence_r2": 0.3142,
+      "rf_mae": 7.62,
+      "rf_rmse": 15.84,
+      "rf_r2": 0.3993,
+      "xgboost_mae": 7.66,
+      "xgboost_rmse": 15.23,
+      "xgboost_r2": 0.445,
+      "lstm_mae": 8.5,
+      "lstm_rmse": 15.38,
+      "lstm_r2": 0.4502
+    },
+    {
+      "city": "Visakhapatnam",
+      "n": 181,
+      "persistence_mae": 17.73,
+      "persistence_rmse": 25.75,
+      "persistence_r2": 0.5508,
+      "rf_mae": 15.2,
+      "rf_rmse": 20.58,
+      "rf_r2": 0.7131,
+      "xgboost_mae": 14.83,
+      "xgboost_rmse": 20.28,
+      "xgboost_r2": 0.7215,
+      "lstm_mae": 16.57,
+      "lstm_rmse": 22.58,
+      "lstm_r2": 0.6644
+    }
+  ],
+  "per_season_val_test": [
+    {
+      "season": "Winter",
+      "n": 3140,
+      "persistence_mae": 32.86,
+      "persistence_rmse": 53.24,
+      "persistence_r2": 0.7835,
+      "rf_mae": 24.61,
+      "rf_rmse": 39.23,
+      "rf_r2": 0.8825,
+      "xgboost_mae": 24.36,
+      "xgboost_rmse": 39.63,
+      "xgboost_r2": 0.88,
+      "lstm_mae": 26.76,
+      "lstm_rmse": 39.84,
+      "lstm_r2": 0.8727
+    },
+    {
+      "season": "Summer",
+      "n": 3852,
+      "persistence_mae": 20.23,
+      "persistence_rmse": 38.9,
+      "persistence_r2": 0.78,
+      "rf_mae": 17.12,
+      "rf_rmse": 30.56,
+      "rf_r2": 0.8642,
+      "xgboost_mae": 17.29,
+      "xgboost_rmse": 30.87,
+      "xgboost_r2": 0.8614,
+      "lstm_mae": 21.13,
+      "lstm_rmse": 34.21,
+      "lstm_r2": 0.8262
+    },
+    {
+      "season": "Monsoon",
+      "n": 2933,
+      "persistence_mae": 15.18,
+      "persistence_rmse": 30.67,
+      "persistence_r2": 0.8778,
+      "rf_mae": 14.17,
+      "rf_rmse": 26.7,
+      "rf_r2": 0.9074,
+      "xgboost_mae": 13.95,
+      "xgboost_rmse": 26.61,
+      "xgboost_r2": 0.908,
+      "lstm_mae": 17.38,
+      "lstm_rmse": 29.59,
+      "lstm_r2": 0.8888
+    },
+    {
+      "season": "Post-Monsoon",
+      "n": 1302,
+      "persistence_mae": 29.44,
+      "persistence_rmse": 50.72,
+      "persistence_r2": 0.8242,
+      "rf_mae": 22.51,
+      "rf_rmse": 36.09,
+      "rf_r2": 0.911,
+      "xgboost_mae": 22.39,
+      "xgboost_rmse": 37.97,
+      "xgboost_r2": 0.9015,
+      "lstm_mae": 27.0,
+      "lstm_rmse": 40.38,
+      "lstm_r2": 0.891
+    }
+  ],
+  "failure_cases": [
+    {
+      "city": "Guwahati",
+      "date": "2019-05-25",
+      "season": "Summer",
+      "actual_aqi": 650.0,
+      "predicted_xgb": 186.1,
+      "abs_error": 463.9,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-02-05",
+      "season": "Winter",
+      "actual_aqi": 254.0,
+      "predicted_xgb": 652.7,
+      "abs_error": 398.7,
+      "cause_category": "Rapid Meteorological Dispersion Drop"
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-06-02",
+      "season": "Monsoon",
+      "actual_aqi": 478.0,
+      "predicted_xgb": 79.9,
+      "abs_error": 398.1,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-01-06",
+      "season": "Winter",
+      "actual_aqi": 236.0,
+      "predicted_xgb": 626.8,
+      "abs_error": 390.8,
+      "cause_category": "Rapid Meteorological Dispersion Drop"
+    },
+    {
+      "city": "Guwahati",
+      "date": "2019-08-11",
+      "season": "Monsoon",
+      "actual_aqi": 488.0,
+      "predicted_xgb": 116.8,
+      "abs_error": 371.2,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-01-16",
+      "season": "Winter",
+      "actual_aqi": 650.0,
+      "predicted_xgb": 309.6,
+      "abs_error": 340.4,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Guwahati",
+      "date": "2019-08-12",
+      "season": "Monsoon",
+      "actual_aqi": 650.0,
+      "predicted_xgb": 322.6,
+      "abs_error": 327.4,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-02-23",
+      "season": "Winter",
+      "actual_aqi": 650.0,
+      "predicted_xgb": 323.8,
+      "abs_error": 326.2,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-10-18",
+      "season": "Post-Monsoon",
+      "actual_aqi": 318.0,
+      "predicted_xgb": 634.0,
+      "abs_error": 316.0,
+      "cause_category": "Rapid Meteorological Dispersion Drop"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-11-11",
+      "season": "Post-Monsoon",
+      "actual_aqi": 650.0,
+      "predicted_xgb": 335.0,
+      "abs_error": 315.0,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Jaipur",
+      "date": "2019-04-07",
+      "season": "Summer",
+      "actual_aqi": 457.0,
+      "predicted_xgb": 143.5,
+      "abs_error": 313.5,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-12-20",
+      "season": "Winter",
+      "actual_aqi": 206.0,
+      "predicted_xgb": 496.3,
+      "abs_error": 290.3,
+      "cause_category": "Rapid Meteorological Dispersion Drop"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-04-14",
+      "season": "Summer",
+      "actual_aqi": 649.0,
+      "predicted_xgb": 369.4,
+      "abs_error": 279.6,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-09-19",
+      "season": "Monsoon",
+      "actual_aqi": 314.0,
+      "predicted_xgb": 587.5,
+      "abs_error": 273.5,
+      "cause_category": "Rapid Meteorological Dispersion Drop"
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2019-07-22",
+      "season": "Monsoon",
+      "actual_aqi": 587.0,
+      "predicted_xgb": 317.4,
+      "abs_error": 269.6,
+      "cause_category": "Sudden Unmodeled Emission / Dust Spike"
+    }
+  ],
+  "scatter_sample_test_2020": [
+    {
+      "city": "Shillong",
+      "date": "2020-05-28",
+      "season": "Summer",
+      "actual": 21.0,
+      "xgb": 46.3,
+      "rf": 38.3,
+      "lstm": 85.5,
+      "persistence": 23.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-03-08",
+      "season": "Summer",
+      "actual": 47.0,
+      "xgb": 70.0,
+      "rf": 68.1,
+      "lstm": 75.2,
+      "persistence": 62.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-06-10",
+      "season": "Monsoon",
+      "actual": 106.0,
+      "xgb": 81.5,
+      "rf": 82.5,
+      "lstm": 87.8,
+      "persistence": 80.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-06-16",
+      "season": "Monsoon",
+      "actual": 35.0,
+      "xgb": 42.1,
+      "rf": 41.9,
+      "lstm": 79.7,
+      "persistence": 34.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-06-04",
+      "season": "Monsoon",
+      "actual": 42.0,
+      "xgb": 44.4,
+      "rf": 44.8,
+      "lstm": 61.2,
+      "persistence": 47.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-02-08",
+      "season": "Winter",
+      "actual": 86.0,
+      "xgb": 91.7,
+      "rf": 91.8,
+      "lstm": 89.5,
+      "persistence": 96.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-03-28",
+      "season": "Summer",
+      "actual": 137.0,
+      "xgb": 147.2,
+      "rf": 150.6,
+      "lstm": null,
+      "persistence": 133.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-04-20",
+      "season": "Summer",
+      "actual": 65.0,
+      "xgb": 60.3,
+      "rf": 56.0,
+      "lstm": 50.4,
+      "persistence": 53.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-05-12",
+      "season": "Summer",
+      "actual": 162.8,
+      "xgb": 154.3,
+      "rf": 164.0,
+      "lstm": 148.4,
+      "persistence": 147.5
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-02-27",
+      "season": "Winter",
+      "actual": 141.0,
+      "xgb": 137.0,
+      "rf": 141.8,
+      "lstm": 153.0,
+      "persistence": 152.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-01-13",
+      "season": "Winter",
+      "actual": 100.0,
+      "xgb": 99.3,
+      "rf": 93.7,
+      "lstm": 87.0,
+      "persistence": 84.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-05-31",
+      "season": "Summer",
+      "actual": 110.0,
+      "xgb": 88.3,
+      "rf": 96.7,
+      "lstm": 91.9,
+      "persistence": 105.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-06-15",
+      "season": "Monsoon",
+      "actual": 28.0,
+      "xgb": 53.7,
+      "rf": 43.2,
+      "lstm": 20.2,
+      "persistence": 27.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-04-08",
+      "season": "Summer",
+      "actual": 59.0,
+      "xgb": 51.9,
+      "rf": 47.3,
+      "lstm": 94.2,
+      "persistence": 45.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-04-04",
+      "season": "Summer",
+      "actual": 91.0,
+      "xgb": 86.5,
+      "rf": 89.3,
+      "lstm": 110.4,
+      "persistence": 71.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-05-21",
+      "season": "Summer",
+      "actual": 117.0,
+      "xgb": 111.9,
+      "rf": 124.2,
+      "lstm": 104.9,
+      "persistence": 145.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-05-30",
+      "season": "Summer",
+      "actual": 139.0,
+      "xgb": 133.8,
+      "rf": 136.1,
+      "lstm": 129.7,
+      "persistence": 145.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-01-31",
+      "season": "Winter",
+      "actual": 83.0,
+      "xgb": 95.3,
+      "rf": 92.2,
+      "lstm": 92.9,
+      "persistence": 98.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-02-02",
+      "season": "Winter",
+      "actual": 73.0,
+      "xgb": 71.3,
+      "rf": 75.6,
+      "lstm": 67.3,
+      "persistence": 69.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-01-05",
+      "season": "Winter",
+      "actual": 58.0,
+      "xgb": 66.9,
+      "rf": 68.1,
+      "lstm": null,
+      "persistence": 67.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-02-07",
+      "season": "Winter",
+      "actual": 70.0,
+      "xgb": 70.1,
+      "rf": 75.7,
+      "lstm": 66.9,
+      "persistence": 63.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-03-21",
+      "season": "Summer",
+      "actual": 93.0,
+      "xgb": 95.8,
+      "rf": 97.7,
+      "lstm": 91.2,
+      "persistence": 96.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-04-25",
+      "season": "Summer",
+      "actual": 59.0,
+      "xgb": 60.9,
+      "rf": 63.1,
+      "lstm": 61.9,
+      "persistence": 55.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-02-09",
+      "season": "Winter",
+      "actual": 50.0,
+      "xgb": 62.1,
+      "rf": 62.1,
+      "lstm": 55.9,
+      "persistence": 56.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-02-10",
+      "season": "Winter",
+      "actual": 84.0,
+      "xgb": 175.4,
+      "rf": 197.8,
+      "lstm": 161.1,
+      "persistence": 215.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-01-30",
+      "season": "Winter",
+      "actual": 90.0,
+      "xgb": 100.0,
+      "rf": 98.8,
+      "lstm": 105.4,
+      "persistence": 88.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-06-08",
+      "season": "Monsoon",
+      "actual": 53.0,
+      "xgb": 52.3,
+      "rf": 55.2,
+      "lstm": 87.3,
+      "persistence": 39.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-04-07",
+      "season": "Summer",
+      "actual": 38.0,
+      "xgb": 47.6,
+      "rf": 42.1,
+      "lstm": 29.4,
+      "persistence": 30.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-08",
+      "season": "Winter",
+      "actual": 101.0,
+      "xgb": 95.0,
+      "rf": 95.4,
+      "lstm": 101.3,
+      "persistence": 93.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-25",
+      "season": "Summer",
+      "actual": 119.0,
+      "xgb": 100.1,
+      "rf": 104.2,
+      "lstm": 97.4,
+      "persistence": 121.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-04-14",
+      "season": "Summer",
+      "actual": 138.0,
+      "xgb": 163.7,
+      "rf": 163.5,
+      "lstm": 163.9,
+      "persistence": 157.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-01-07",
+      "season": "Winter",
+      "actual": 166.0,
+      "xgb": 198.5,
+      "rf": 202.0,
+      "lstm": 206.7,
+      "persistence": 177.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-30",
+      "season": "Summer",
+      "actual": 54.0,
+      "xgb": 66.4,
+      "rf": 65.6,
+      "lstm": 66.4,
+      "persistence": 56.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-09",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 74.1,
+      "rf": 72.9,
+      "lstm": 73.5,
+      "persistence": 78.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-02-04",
+      "season": "Winter",
+      "actual": 568.0,
+      "xgb": 546.6,
+      "rf": 544.0,
+      "lstm": null,
+      "persistence": 571.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-03-05",
+      "season": "Summer",
+      "actual": 61.0,
+      "xgb": 74.2,
+      "rf": 72.8,
+      "lstm": 62.9,
+      "persistence": 77.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-04-24",
+      "season": "Summer",
+      "actual": 19.0,
+      "xgb": 40.6,
+      "rf": 38.3,
+      "lstm": 90.1,
+      "persistence": 19.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-05-06",
+      "season": "Summer",
+      "actual": 103.0,
+      "xgb": 125.0,
+      "rf": 123.8,
+      "lstm": 114.6,
+      "persistence": 133.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-03-23",
+      "season": "Summer",
+      "actual": 86.0,
+      "xgb": 90.4,
+      "rf": 90.2,
+      "lstm": 100.0,
+      "persistence": 78.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-03-09",
+      "season": "Summer",
+      "actual": 96.0,
+      "xgb": 80.3,
+      "rf": 81.6,
+      "lstm": 89.9,
+      "persistence": 75.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-05-30",
+      "season": "Summer",
+      "actual": 88.0,
+      "xgb": 102.8,
+      "rf": 111.0,
+      "lstm": 83.5,
+      "persistence": 105.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-05-12",
+      "season": "Summer",
+      "actual": 74.0,
+      "xgb": 75.2,
+      "rf": 73.2,
+      "lstm": 67.6,
+      "persistence": 81.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-05-21",
+      "season": "Summer",
+      "actual": 152.0,
+      "xgb": 136.4,
+      "rf": 139.6,
+      "lstm": 148.7,
+      "persistence": 141.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-03-04",
+      "season": "Summer",
+      "actual": 89.0,
+      "xgb": 102.0,
+      "rf": 102.4,
+      "lstm": 116.3,
+      "persistence": 127.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-01-07",
+      "season": "Winter",
+      "actual": 349.0,
+      "xgb": 342.6,
+      "rf": 334.1,
+      "lstm": 347.5,
+      "persistence": 306.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-03-20",
+      "season": "Summer",
+      "actual": 82.0,
+      "xgb": 91.4,
+      "rf": 94.5,
+      "lstm": 95.0,
+      "persistence": 91.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-06-14",
+      "season": "Monsoon",
+      "actual": 23.3,
+      "xgb": 42.5,
+      "rf": 38.1,
+      "lstm": 76.3,
+      "persistence": 28.7
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-06-21",
+      "season": "Monsoon",
+      "actual": 134.0,
+      "xgb": 127.5,
+      "rf": 130.4,
+      "lstm": 136.6,
+      "persistence": 132.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-04-03",
+      "season": "Summer",
+      "actual": 93.0,
+      "xgb": 88.8,
+      "rf": 87.0,
+      "lstm": 95.8,
+      "persistence": 95.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-02-02",
+      "season": "Winter",
+      "actual": 174.0,
+      "xgb": 158.3,
+      "rf": 163.8,
+      "lstm": 160.5,
+      "persistence": 144.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-04-05",
+      "season": "Summer",
+      "actual": 162.0,
+      "xgb": 179.0,
+      "rf": 186.5,
+      "lstm": 196.9,
+      "persistence": 158.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-03-22",
+      "season": "Summer",
+      "actual": 51.0,
+      "xgb": 54.9,
+      "rf": 54.3,
+      "lstm": 50.0,
+      "persistence": 39.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-03-30",
+      "season": "Summer",
+      "actual": 68.0,
+      "xgb": 76.5,
+      "rf": 75.2,
+      "lstm": 70.7,
+      "persistence": 72.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 95.0,
+      "xgb": 92.2,
+      "rf": 98.5,
+      "lstm": 89.3,
+      "persistence": 92.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-04-15",
+      "season": "Summer",
+      "actual": 65.0,
+      "xgb": 63.2,
+      "rf": 61.6,
+      "lstm": 45.1,
+      "persistence": 62.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-06-06",
+      "season": "Monsoon",
+      "actual": 122.0,
+      "xgb": 110.8,
+      "rf": 112.6,
+      "lstm": 124.0,
+      "persistence": 110.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-02-28",
+      "season": "Winter",
+      "actual": 127.0,
+      "xgb": 147.8,
+      "rf": 160.9,
+      "lstm": 159.7,
+      "persistence": 160.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-06-15",
+      "season": "Monsoon",
+      "actual": 83.0,
+      "xgb": 89.9,
+      "rf": 96.8,
+      "lstm": 69.0,
+      "persistence": 92.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-01-05",
+      "season": "Winter",
+      "actual": 72.0,
+      "xgb": 66.0,
+      "rf": 65.2,
+      "lstm": null,
+      "persistence": 61.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-03-04",
+      "season": "Summer",
+      "actual": 182.0,
+      "xgb": 193.6,
+      "rf": 191.3,
+      "lstm": 203.1,
+      "persistence": 191.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-01-17",
+      "season": "Winter",
+      "actual": 193.0,
+      "xgb": 181.4,
+      "rf": 178.1,
+      "lstm": 192.8,
+      "persistence": 234.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-02-10",
+      "season": "Winter",
+      "actual": 87.0,
+      "xgb": 92.7,
+      "rf": 96.1,
+      "lstm": 72.1,
+      "persistence": 103.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-06-02",
+      "season": "Monsoon",
+      "actual": 111.0,
+      "xgb": 121.8,
+      "rf": 122.7,
+      "lstm": 114.8,
+      "persistence": 117.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-04-12",
+      "season": "Summer",
+      "actual": 83.0,
+      "xgb": 86.8,
+      "rf": 85.8,
+      "lstm": 105.5,
+      "persistence": 86.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-07",
+      "season": "Winter",
+      "actual": 82.0,
+      "xgb": 94.5,
+      "rf": 99.0,
+      "lstm": 106.8,
+      "persistence": 93.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-02-16",
+      "season": "Winter",
+      "actual": 323.0,
+      "xgb": 310.9,
+      "rf": 297.5,
+      "lstm": 307.2,
+      "persistence": 254.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-05-20",
+      "season": "Summer",
+      "actual": 141.0,
+      "xgb": 159.9,
+      "rf": 166.0,
+      "lstm": 166.4,
+      "persistence": 167.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-06-11",
+      "season": "Monsoon",
+      "actual": 89.0,
+      "xgb": 86.4,
+      "rf": 87.3,
+      "lstm": 111.7,
+      "persistence": 79.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-06-24",
+      "season": "Monsoon",
+      "actual": 52.0,
+      "xgb": 52.8,
+      "rf": 55.5,
+      "lstm": 45.2,
+      "persistence": 52.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-02-21",
+      "season": "Winter",
+      "actual": 92.0,
+      "xgb": 81.4,
+      "rf": 83.9,
+      "lstm": 86.5,
+      "persistence": 81.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-04-01",
+      "season": "Summer",
+      "actual": 64.0,
+      "xgb": 82.5,
+      "rf": 76.8,
+      "lstm": 122.5,
+      "persistence": 62.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-06-25",
+      "season": "Monsoon",
+      "actual": 47.0,
+      "xgb": 69.2,
+      "rf": 72.9,
+      "lstm": 58.6,
+      "persistence": 77.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-06-26",
+      "season": "Monsoon",
+      "actual": 79.0,
+      "xgb": 76.5,
+      "rf": 71.4,
+      "lstm": 80.3,
+      "persistence": 68.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-05",
+      "season": "Summer",
+      "actual": 134.0,
+      "xgb": 110.9,
+      "rf": 105.4,
+      "lstm": 111.8,
+      "persistence": 103.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-05-12",
+      "season": "Summer",
+      "actual": 49.0,
+      "xgb": 49.3,
+      "rf": 49.9,
+      "lstm": 44.5,
+      "persistence": 45.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-01-15",
+      "season": "Winter",
+      "actual": 242.0,
+      "xgb": 204.9,
+      "rf": 223.3,
+      "lstm": 228.7,
+      "persistence": 240.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-02-05",
+      "season": "Winter",
+      "actual": 96.0,
+      "xgb": 87.6,
+      "rf": 89.9,
+      "lstm": 89.2,
+      "persistence": 86.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-01-06",
+      "season": "Winter",
+      "actual": 234.0,
+      "xgb": 318.6,
+      "rf": 301.8,
+      "lstm": null,
+      "persistence": 315.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-05-29",
+      "season": "Summer",
+      "actual": 112.0,
+      "xgb": 120.5,
+      "rf": 129.2,
+      "lstm": 121.6,
+      "persistence": 126.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-04-20",
+      "season": "Summer",
+      "actual": 61.0,
+      "xgb": 59.5,
+      "rf": 61.8,
+      "lstm": 51.9,
+      "persistence": 59.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-04-08",
+      "season": "Summer",
+      "actual": 63.0,
+      "xgb": 57.3,
+      "rf": 62.7,
+      "lstm": 57.3,
+      "persistence": 61.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-03-15",
+      "season": "Summer",
+      "actual": 93.0,
+      "xgb": 91.8,
+      "rf": 93.2,
+      "lstm": 89.0,
+      "persistence": 87.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-06-05",
+      "season": "Monsoon",
+      "actual": 103.0,
+      "xgb": 97.6,
+      "rf": 96.2,
+      "lstm": 88.3,
+      "persistence": 102.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-05-30",
+      "season": "Summer",
+      "actual": 22.0,
+      "xgb": 42.4,
+      "rf": 37.1,
+      "lstm": 103.3,
+      "persistence": 21.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-01-11",
+      "season": "Winter",
+      "actual": 202.0,
+      "xgb": 218.3,
+      "rf": 211.2,
+      "lstm": 260.2,
+      "persistence": 186.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-04-16",
+      "season": "Summer",
+      "actual": 72.0,
+      "xgb": 69.1,
+      "rf": 73.4,
+      "lstm": 65.0,
+      "persistence": 69.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-06-07",
+      "season": "Monsoon",
+      "actual": 51.0,
+      "xgb": 67.9,
+      "rf": 63.9,
+      "lstm": 80.0,
+      "persistence": 42.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-05-27",
+      "season": "Summer",
+      "actual": 100.0,
+      "xgb": 80.9,
+      "rf": 80.1,
+      "lstm": 76.4,
+      "persistence": 54.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-02-24",
+      "season": "Winter",
+      "actual": 183.0,
+      "xgb": 133.5,
+      "rf": 144.2,
+      "lstm": 166.1,
+      "persistence": 144.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-03-16",
+      "season": "Summer",
+      "actual": 310.0,
+      "xgb": 211.1,
+      "rf": 217.6,
+      "lstm": 212.5,
+      "persistence": 222.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-06-15",
+      "season": "Monsoon",
+      "actual": 80.0,
+      "xgb": 99.3,
+      "rf": 96.8,
+      "lstm": 84.8,
+      "persistence": 96.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-03-11",
+      "season": "Summer",
+      "actual": 79.0,
+      "xgb": 80.4,
+      "rf": 79.0,
+      "lstm": 77.8,
+      "persistence": 77.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-05-19",
+      "season": "Summer",
+      "actual": 39.0,
+      "xgb": 42.2,
+      "rf": 39.6,
+      "lstm": 54.8,
+      "persistence": 32.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-23",
+      "season": "Summer",
+      "actual": 55.0,
+      "xgb": 69.4,
+      "rf": 72.3,
+      "lstm": 81.3,
+      "persistence": 57.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-01-29",
+      "season": "Winter",
+      "actual": 76.0,
+      "xgb": 64.4,
+      "rf": 71.4,
+      "lstm": 81.8,
+      "persistence": 72.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-01-22",
+      "season": "Winter",
+      "actual": 63.0,
+      "xgb": 72.3,
+      "rf": 65.0,
+      "lstm": 77.6,
+      "persistence": 63.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-05-07",
+      "season": "Summer",
+      "actual": 103.0,
+      "xgb": 93.7,
+      "rf": 91.5,
+      "lstm": 93.1,
+      "persistence": 96.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-01-10",
+      "season": "Winter",
+      "actual": 112.0,
+      "xgb": 104.1,
+      "rf": 106.1,
+      "lstm": 111.1,
+      "persistence": 90.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-05-18",
+      "season": "Summer",
+      "actual": 160.0,
+      "xgb": 148.3,
+      "rf": 152.0,
+      "lstm": 167.6,
+      "persistence": 160.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-05-19",
+      "season": "Summer",
+      "actual": 107.0,
+      "xgb": 105.0,
+      "rf": 105.9,
+      "lstm": 89.3,
+      "persistence": 113.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-01-08",
+      "season": "Winter",
+      "actual": 153.0,
+      "xgb": 101.8,
+      "rf": 102.4,
+      "lstm": 109.7,
+      "persistence": 99.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-04-20",
+      "season": "Summer",
+      "actual": 94.0,
+      "xgb": 83.9,
+      "rf": 85.3,
+      "lstm": null,
+      "persistence": 93.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-03-09",
+      "season": "Summer",
+      "actual": 70.0,
+      "xgb": 68.3,
+      "rf": 72.4,
+      "lstm": 66.6,
+      "persistence": 69.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-02-18",
+      "season": "Winter",
+      "actual": 179.0,
+      "xgb": 154.7,
+      "rf": 153.3,
+      "lstm": 162.0,
+      "persistence": 160.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-05-14",
+      "season": "Summer",
+      "actual": 39.0,
+      "xgb": 47.1,
+      "rf": 43.8,
+      "lstm": 39.7,
+      "persistence": 36.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-01-01",
+      "season": "Winter",
+      "actual": 260.0,
+      "xgb": 229.4,
+      "rf": 240.8,
+      "lstm": null,
+      "persistence": 194.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-01-07",
+      "season": "Winter",
+      "actual": 358.0,
+      "xgb": 375.1,
+      "rf": 376.6,
+      "lstm": 406.4,
+      "persistence": 350.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-02-09",
+      "season": "Winter",
+      "actual": 68.0,
+      "xgb": 79.0,
+      "rf": 81.8,
+      "lstm": 85.4,
+      "persistence": 82.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-01-22",
+      "season": "Winter",
+      "actual": 141.0,
+      "xgb": 159.1,
+      "rf": 156.3,
+      "lstm": 183.3,
+      "persistence": 147.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-05-30",
+      "season": "Summer",
+      "actual": 86.0,
+      "xgb": 94.1,
+      "rf": 90.2,
+      "lstm": 86.9,
+      "persistence": 95.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-09",
+      "season": "Summer",
+      "actual": 111.0,
+      "xgb": 99.4,
+      "rf": 97.0,
+      "lstm": 102.9,
+      "persistence": 89.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 92.0,
+      "xgb": 85.3,
+      "rf": 91.4,
+      "lstm": 88.8,
+      "persistence": 76.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-02-12",
+      "season": "Winter",
+      "actual": 92.0,
+      "xgb": 106.3,
+      "rf": 104.5,
+      "lstm": 111.8,
+      "persistence": 101.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-06-28",
+      "season": "Monsoon",
+      "actual": 49.0,
+      "xgb": 50.4,
+      "rf": 53.1,
+      "lstm": 50.2,
+      "persistence": 43.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-03-30",
+      "season": "Summer",
+      "actual": 85.0,
+      "xgb": 93.4,
+      "rf": 92.7,
+      "lstm": 134.9,
+      "persistence": 69.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-06-13",
+      "season": "Monsoon",
+      "actual": 31.0,
+      "xgb": 47.2,
+      "rf": 47.9,
+      "lstm": 89.0,
+      "persistence": 45.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-01-15",
+      "season": "Winter",
+      "actual": 307.0,
+      "xgb": 212.2,
+      "rf": 242.9,
+      "lstm": 190.6,
+      "persistence": 200.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-05-31",
+      "season": "Summer",
+      "actual": 53.0,
+      "xgb": 57.7,
+      "rf": 57.9,
+      "lstm": 42.1,
+      "persistence": 63.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-08",
+      "season": "Winter",
+      "actual": 84.0,
+      "xgb": 82.6,
+      "rf": 86.1,
+      "lstm": 92.0,
+      "persistence": 82.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-05-28",
+      "season": "Summer",
+      "actual": 129.0,
+      "xgb": 157.4,
+      "rf": 185.0,
+      "lstm": 138.0,
+      "persistence": 174.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-05-29",
+      "season": "Summer",
+      "actual": 109.0,
+      "xgb": 109.5,
+      "rf": 106.0,
+      "lstm": 94.1,
+      "persistence": 114.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-01-20",
+      "season": "Winter",
+      "actual": 529.0,
+      "xgb": 409.0,
+      "rf": 499.3,
+      "lstm": 451.1,
+      "persistence": 384.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-03-26",
+      "season": "Summer",
+      "actual": 74.0,
+      "xgb": 67.3,
+      "rf": 69.5,
+      "lstm": 61.8,
+      "persistence": 70.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-03-24",
+      "season": "Summer",
+      "actual": 58.0,
+      "xgb": 60.8,
+      "rf": 58.6,
+      "lstm": 59.3,
+      "persistence": 57.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-06-28",
+      "season": "Monsoon",
+      "actual": 47.0,
+      "xgb": 47.5,
+      "rf": 47.8,
+      "lstm": 45.0,
+      "persistence": 49.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-01-14",
+      "season": "Winter",
+      "actual": 168.0,
+      "xgb": 240.2,
+      "rf": 222.4,
+      "lstm": 195.8,
+      "persistence": 230.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-01",
+      "season": "Summer",
+      "actual": 87.0,
+      "xgb": 122.9,
+      "rf": 131.0,
+      "lstm": 140.7,
+      "persistence": 132.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-06-18",
+      "season": "Monsoon",
+      "actual": 30.0,
+      "xgb": 40.7,
+      "rf": 38.4,
+      "lstm": 49.7,
+      "persistence": 31.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-06-23",
+      "season": "Monsoon",
+      "actual": 38.0,
+      "xgb": 45.9,
+      "rf": 43.5,
+      "lstm": 26.3,
+      "persistence": 31.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-03-14",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 95.0,
+      "rf": 96.7,
+      "lstm": 128.8,
+      "persistence": 86.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-04-30",
+      "season": "Summer",
+      "actual": 128.0,
+      "xgb": 127.0,
+      "rf": 128.4,
+      "lstm": 122.2,
+      "persistence": 128.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 217.0,
+      "xgb": 224.3,
+      "rf": 217.5,
+      "lstm": 216.9,
+      "persistence": 220.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-04-02",
+      "season": "Summer",
+      "actual": 275.0,
+      "xgb": 293.7,
+      "rf": 287.1,
+      "lstm": 279.2,
+      "persistence": 315.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-18",
+      "season": "Summer",
+      "actual": 66.0,
+      "xgb": 73.8,
+      "rf": 68.0,
+      "lstm": 90.5,
+      "persistence": 65.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-03-22",
+      "season": "Summer",
+      "actual": 100.0,
+      "xgb": 90.9,
+      "rf": 93.9,
+      "lstm": 83.4,
+      "persistence": 102.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-06-16",
+      "season": "Monsoon",
+      "actual": 72.0,
+      "xgb": 79.6,
+      "rf": 73.5,
+      "lstm": 82.9,
+      "persistence": 73.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-18",
+      "season": "Winter",
+      "actual": 66.0,
+      "xgb": 82.3,
+      "rf": 81.4,
+      "lstm": 90.2,
+      "persistence": 86.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-02-22",
+      "season": "Winter",
+      "actual": 143.0,
+      "xgb": 142.2,
+      "rf": 147.0,
+      "lstm": 151.8,
+      "persistence": 141.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-06-27",
+      "season": "Monsoon",
+      "actual": 64.0,
+      "xgb": 63.1,
+      "rf": 67.9,
+      "lstm": 67.6,
+      "persistence": 64.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-02-15",
+      "season": "Winter",
+      "actual": 149.0,
+      "xgb": 140.5,
+      "rf": 147.8,
+      "lstm": 150.9,
+      "persistence": 151.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-05-30",
+      "season": "Summer",
+      "actual": 134.0,
+      "xgb": 116.6,
+      "rf": 128.0,
+      "lstm": 112.8,
+      "persistence": 116.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-02-01",
+      "season": "Winter",
+      "actual": 75.0,
+      "xgb": 103.2,
+      "rf": 101.6,
+      "lstm": 105.2,
+      "persistence": 95.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-05-05",
+      "season": "Summer",
+      "actual": 44.0,
+      "xgb": 56.8,
+      "rf": 53.5,
+      "lstm": 45.0,
+      "persistence": 58.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-02-15",
+      "season": "Winter",
+      "actual": 317.0,
+      "xgb": 284.8,
+      "rf": 281.6,
+      "lstm": 292.1,
+      "persistence": 311.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-04-01",
+      "season": "Summer",
+      "actual": 140.0,
+      "xgb": 155.7,
+      "rf": 152.5,
+      "lstm": 194.4,
+      "persistence": 156.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-06-15",
+      "season": "Monsoon",
+      "actual": 89.0,
+      "xgb": 79.8,
+      "rf": 83.5,
+      "lstm": 79.9,
+      "persistence": 67.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-06-11",
+      "season": "Monsoon",
+      "actual": 29.0,
+      "xgb": 40.3,
+      "rf": 35.9,
+      "lstm": 71.0,
+      "persistence": 20.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-05-23",
+      "season": "Summer",
+      "actual": 49.0,
+      "xgb": 59.4,
+      "rf": 59.4,
+      "lstm": 55.9,
+      "persistence": 50.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-06-14",
+      "season": "Monsoon",
+      "actual": 103.0,
+      "xgb": 92.8,
+      "rf": 92.9,
+      "lstm": 100.1,
+      "persistence": 87.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-04-06",
+      "season": "Summer",
+      "actual": 45.0,
+      "xgb": 58.0,
+      "rf": 53.7,
+      "lstm": 60.7,
+      "persistence": 41.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-04-11",
+      "season": "Summer",
+      "actual": 64.0,
+      "xgb": 68.1,
+      "rf": 68.2,
+      "lstm": 58.0,
+      "persistence": 70.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-05-17",
+      "season": "Summer",
+      "actual": 116.6,
+      "xgb": 117.0,
+      "rf": 118.4,
+      "lstm": 123.8,
+      "persistence": 120.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-02-29",
+      "season": "Winter",
+      "actual": 79.0,
+      "xgb": 87.7,
+      "rf": 86.0,
+      "lstm": 87.2,
+      "persistence": 80.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-02-09",
+      "season": "Winter",
+      "actual": 129.0,
+      "xgb": 119.8,
+      "rf": 120.6,
+      "lstm": 138.5,
+      "persistence": 98.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-03-14",
+      "season": "Summer",
+      "actual": 87.0,
+      "xgb": 93.6,
+      "rf": 93.3,
+      "lstm": 84.1,
+      "persistence": 94.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-01-01",
+      "season": "Winter",
+      "actual": 59.0,
+      "xgb": 63.9,
+      "rf": 69.1,
+      "lstm": null,
+      "persistence": 69.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-04-13",
+      "season": "Summer",
+      "actual": 87.0,
+      "xgb": 78.5,
+      "rf": 79.5,
+      "lstm": 82.4,
+      "persistence": 79.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-17",
+      "season": "Summer",
+      "actual": 65.0,
+      "xgb": 69.5,
+      "rf": 68.5,
+      "lstm": 84.1,
+      "persistence": 64.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-03-24",
+      "season": "Summer",
+      "actual": 91.0,
+      "xgb": 95.0,
+      "rf": 100.4,
+      "lstm": 109.4,
+      "persistence": 86.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-09",
+      "season": "Winter",
+      "actual": 94.0,
+      "xgb": 101.4,
+      "rf": 102.8,
+      "lstm": 114.3,
+      "persistence": 101.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-05-24",
+      "season": "Summer",
+      "actual": 126.0,
+      "xgb": 133.1,
+      "rf": 141.4,
+      "lstm": 138.5,
+      "persistence": 140.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 136.0,
+      "xgb": 140.0,
+      "rf": 140.9,
+      "lstm": 146.3,
+      "persistence": 148.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-02-15",
+      "season": "Winter",
+      "actual": 130.0,
+      "xgb": 151.6,
+      "rf": 149.8,
+      "lstm": 154.1,
+      "persistence": 143.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-02-09",
+      "season": "Winter",
+      "actual": 215.0,
+      "xgb": 69.5,
+      "rf": 73.0,
+      "lstm": 70.6,
+      "persistence": 68.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-06-16",
+      "season": "Monsoon",
+      "actual": 128.0,
+      "xgb": 126.2,
+      "rf": 123.6,
+      "lstm": 139.4,
+      "persistence": 128.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-05-03",
+      "season": "Summer",
+      "actual": 80.0,
+      "xgb": 76.6,
+      "rf": 77.9,
+      "lstm": 65.3,
+      "persistence": 78.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-02-11",
+      "season": "Winter",
+      "actual": 204.0,
+      "xgb": 189.5,
+      "rf": 196.2,
+      "lstm": 203.4,
+      "persistence": 188.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-03-07",
+      "season": "Summer",
+      "actual": 325.0,
+      "xgb": 364.5,
+      "rf": 364.5,
+      "lstm": 438.2,
+      "persistence": 359.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-05-05",
+      "season": "Summer",
+      "actual": 78.0,
+      "xgb": 67.0,
+      "rf": 65.6,
+      "lstm": 70.4,
+      "persistence": 64.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-01-14",
+      "season": "Winter",
+      "actual": 240.0,
+      "xgb": 191.5,
+      "rf": 196.9,
+      "lstm": 214.9,
+      "persistence": 173.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-03-28",
+      "season": "Summer",
+      "actual": 30.0,
+      "xgb": 41.8,
+      "rf": 35.7,
+      "lstm": 38.4,
+      "persistence": 26.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-06-17",
+      "season": "Monsoon",
+      "actual": 57.0,
+      "xgb": 56.7,
+      "rf": 58.6,
+      "lstm": 51.9,
+      "persistence": 58.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-02-12",
+      "season": "Winter",
+      "actual": 177.0,
+      "xgb": 165.2,
+      "rf": 169.3,
+      "lstm": 194.3,
+      "persistence": 174.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-06-07",
+      "season": "Monsoon",
+      "actual": 54.0,
+      "xgb": 55.0,
+      "rf": 52.8,
+      "lstm": 48.2,
+      "persistence": 50.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-01-17",
+      "season": "Winter",
+      "actual": 68.0,
+      "xgb": 85.3,
+      "rf": 84.2,
+      "lstm": 79.7,
+      "persistence": 85.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-13",
+      "season": "Winter",
+      "actual": 134.0,
+      "xgb": 132.0,
+      "rf": 134.2,
+      "lstm": 139.7,
+      "persistence": 128.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-06-08",
+      "season": "Monsoon",
+      "actual": 63.0,
+      "xgb": 70.0,
+      "rf": 63.5,
+      "lstm": 68.9,
+      "persistence": 61.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-05-26",
+      "season": "Summer",
+      "actual": 50.0,
+      "xgb": 54.2,
+      "rf": 56.5,
+      "lstm": 48.4,
+      "persistence": 50.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-06-15",
+      "season": "Monsoon",
+      "actual": 128.0,
+      "xgb": 134.5,
+      "rf": 128.9,
+      "lstm": 149.9,
+      "persistence": 155.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-01-24",
+      "season": "Winter",
+      "actual": 405.4,
+      "xgb": 434.9,
+      "rf": 439.8,
+      "lstm": 461.7,
+      "persistence": 444.2
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-04-08",
+      "season": "Summer",
+      "actual": 105.0,
+      "xgb": 127.0,
+      "rf": 126.0,
+      "lstm": null,
+      "persistence": 133.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-06-27",
+      "season": "Monsoon",
+      "actual": 98.0,
+      "xgb": 96.6,
+      "rf": 98.3,
+      "lstm": 97.1,
+      "persistence": 95.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-01-15",
+      "season": "Winter",
+      "actual": 247.0,
+      "xgb": 220.4,
+      "rf": 228.3,
+      "lstm": 216.7,
+      "persistence": 174.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-04-15",
+      "season": "Summer",
+      "actual": 130.0,
+      "xgb": 122.8,
+      "rf": 129.1,
+      "lstm": 119.0,
+      "persistence": 158.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-04-04",
+      "season": "Summer",
+      "actual": 60.0,
+      "xgb": 67.7,
+      "rf": 66.8,
+      "lstm": 71.8,
+      "persistence": 58.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-02-01",
+      "season": "Winter",
+      "actual": 70.0,
+      "xgb": 75.1,
+      "rf": 78.0,
+      "lstm": 70.3,
+      "persistence": 74.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-06-08",
+      "season": "Monsoon",
+      "actual": 138.0,
+      "xgb": 118.1,
+      "rf": 112.8,
+      "lstm": 125.5,
+      "persistence": 112.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-01-23",
+      "season": "Winter",
+      "actual": 79.5,
+      "xgb": 79.1,
+      "rf": 81.4,
+      "lstm": 88.3,
+      "persistence": 61.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-01-04",
+      "season": "Winter",
+      "actual": 183.0,
+      "xgb": 189.9,
+      "rf": 187.2,
+      "lstm": null,
+      "persistence": 205.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-01-26",
+      "season": "Winter",
+      "actual": 90.0,
+      "xgb": 93.2,
+      "rf": 93.6,
+      "lstm": 114.9,
+      "persistence": 107.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-01-20",
+      "season": "Winter",
+      "actual": 233.0,
+      "xgb": 187.3,
+      "rf": 177.7,
+      "lstm": 242.5,
+      "persistence": 172.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-02-05",
+      "season": "Winter",
+      "actual": 95.0,
+      "xgb": 101.2,
+      "rf": 100.8,
+      "lstm": null,
+      "persistence": 97.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-06-11",
+      "season": "Monsoon",
+      "actual": 49.0,
+      "xgb": 46.9,
+      "rf": 50.4,
+      "lstm": 46.4,
+      "persistence": 46.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-04-06",
+      "season": "Summer",
+      "actual": 46.0,
+      "xgb": 55.4,
+      "rf": 54.0,
+      "lstm": 50.7,
+      "persistence": 51.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-03-15",
+      "season": "Summer",
+      "actual": 95.0,
+      "xgb": 86.3,
+      "rf": 90.2,
+      "lstm": 102.5,
+      "persistence": 79.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-06-02",
+      "season": "Monsoon",
+      "actual": 67.0,
+      "xgb": 65.8,
+      "rf": 64.3,
+      "lstm": 77.8,
+      "persistence": 57.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-06-28",
+      "season": "Monsoon",
+      "actual": 56.0,
+      "xgb": 57.8,
+      "rf": 59.6,
+      "lstm": 51.8,
+      "persistence": 55.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-05-03",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 77.8,
+      "rf": 82.5,
+      "lstm": 76.6,
+      "persistence": 70.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-04-05",
+      "season": "Summer",
+      "actual": 137.0,
+      "xgb": 127.1,
+      "rf": 129.1,
+      "lstm": 121.1,
+      "persistence": 136.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-02-21",
+      "season": "Winter",
+      "actual": 140.0,
+      "xgb": 148.8,
+      "rf": 146.1,
+      "lstm": 154.2,
+      "persistence": 168.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-03-19",
+      "season": "Summer",
+      "actual": 113.0,
+      "xgb": 115.3,
+      "rf": 115.7,
+      "lstm": 128.9,
+      "persistence": 122.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-04-07",
+      "season": "Summer",
+      "actual": 96.0,
+      "xgb": 90.4,
+      "rf": 90.8,
+      "lstm": 85.0,
+      "persistence": 94.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-06-09",
+      "season": "Monsoon",
+      "actual": 80.0,
+      "xgb": 85.4,
+      "rf": 88.0,
+      "lstm": 84.2,
+      "persistence": 87.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-04-09",
+      "season": "Summer",
+      "actual": 64.0,
+      "xgb": 75.8,
+      "rf": 71.3,
+      "lstm": 110.3,
+      "persistence": 59.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-05-07",
+      "season": "Summer",
+      "actual": 45.0,
+      "xgb": 46.5,
+      "rf": 49.3,
+      "lstm": 68.5,
+      "persistence": 39.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-06-10",
+      "season": "Monsoon",
+      "actual": 122.0,
+      "xgb": 123.8,
+      "rf": 123.6,
+      "lstm": 141.3,
+      "persistence": 135.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-02-05",
+      "season": "Winter",
+      "actual": 230.0,
+      "xgb": 266.1,
+      "rf": 282.4,
+      "lstm": 271.4,
+      "persistence": 278.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-02-27",
+      "season": "Winter",
+      "actual": 160.0,
+      "xgb": 189.5,
+      "rf": 193.8,
+      "lstm": 200.6,
+      "persistence": 206.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-02-08",
+      "season": "Winter",
+      "actual": 302.0,
+      "xgb": 317.8,
+      "rf": 311.0,
+      "lstm": 317.7,
+      "persistence": 316.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-02-22",
+      "season": "Winter",
+      "actual": 185.0,
+      "xgb": 149.4,
+      "rf": 149.4,
+      "lstm": 152.3,
+      "persistence": 121.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-01-09",
+      "season": "Winter",
+      "actual": 84.0,
+      "xgb": 85.4,
+      "rf": 83.4,
+      "lstm": 98.2,
+      "persistence": 77.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-01-14",
+      "season": "Winter",
+      "actual": 100.0,
+      "xgb": 102.1,
+      "rf": 105.1,
+      "lstm": 95.2,
+      "persistence": 108.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-03-28",
+      "season": "Summer",
+      "actual": 92.0,
+      "xgb": 112.1,
+      "rf": 116.8,
+      "lstm": 103.8,
+      "persistence": 122.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-03-23",
+      "season": "Summer",
+      "actual": 66.0,
+      "xgb": 62.0,
+      "rf": 60.9,
+      "lstm": null,
+      "persistence": 53.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-04-13",
+      "season": "Summer",
+      "actual": 68.0,
+      "xgb": 66.2,
+      "rf": 65.8,
+      "lstm": 55.5,
+      "persistence": 55.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-06-25",
+      "season": "Monsoon",
+      "actual": 81.0,
+      "xgb": 106.3,
+      "rf": 105.0,
+      "lstm": 106.7,
+      "persistence": 116.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-02-27",
+      "season": "Winter",
+      "actual": 650.0,
+      "xgb": 662.4,
+      "rf": 626.6,
+      "lstm": 698.3,
+      "persistence": 650.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-09",
+      "season": "Winter",
+      "actual": 123.0,
+      "xgb": 90.0,
+      "rf": 102.7,
+      "lstm": 104.8,
+      "persistence": 84.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-06-27",
+      "season": "Monsoon",
+      "actual": 196.0,
+      "xgb": 109.0,
+      "rf": 117.3,
+      "lstm": 111.3,
+      "persistence": 112.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-04-22",
+      "season": "Summer",
+      "actual": 50.0,
+      "xgb": 50.9,
+      "rf": 52.3,
+      "lstm": 48.8,
+      "persistence": 51.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-05-26",
+      "season": "Summer",
+      "actual": 123.0,
+      "xgb": 128.1,
+      "rf": 137.4,
+      "lstm": 130.4,
+      "persistence": 126.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-01-02",
+      "season": "Winter",
+      "actual": 76.0,
+      "xgb": 75.7,
+      "rf": 84.6,
+      "lstm": null,
+      "persistence": 82.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-22",
+      "season": "Winter",
+      "actual": 106.0,
+      "xgb": 86.1,
+      "rf": 90.5,
+      "lstm": 95.9,
+      "persistence": 84.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-01-21",
+      "season": "Winter",
+      "actual": 66.0,
+      "xgb": 69.8,
+      "rf": 67.8,
+      "lstm": 68.9,
+      "persistence": 65.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-03-14",
+      "season": "Summer",
+      "actual": 119.0,
+      "xgb": 98.6,
+      "rf": 105.2,
+      "lstm": 120.7,
+      "persistence": 118.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-03-15",
+      "season": "Summer",
+      "actual": 56.0,
+      "xgb": 46.9,
+      "rf": 45.7,
+      "lstm": 56.6,
+      "persistence": 30.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-02-10",
+      "season": "Winter",
+      "actual": 70.0,
+      "xgb": 63.1,
+      "rf": 65.5,
+      "lstm": 70.7,
+      "persistence": 65.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-28",
+      "season": "Winter",
+      "actual": 115.0,
+      "xgb": 109.2,
+      "rf": 108.0,
+      "lstm": 107.2,
+      "persistence": 102.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-02-20",
+      "season": "Winter",
+      "actual": 168.0,
+      "xgb": 184.4,
+      "rf": 185.6,
+      "lstm": 187.6,
+      "persistence": 172.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-02-20",
+      "season": "Winter",
+      "actual": 162.0,
+      "xgb": 134.9,
+      "rf": 131.0,
+      "lstm": 158.5,
+      "persistence": 157.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-01-15",
+      "season": "Winter",
+      "actual": 402.0,
+      "xgb": 458.3,
+      "rf": 482.8,
+      "lstm": 457.1,
+      "persistence": 462.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-05-18",
+      "season": "Summer",
+      "actual": 90.0,
+      "xgb": 80.8,
+      "rf": 80.6,
+      "lstm": 78.4,
+      "persistence": 84.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-05-09",
+      "season": "Summer",
+      "actual": 154.0,
+      "xgb": 155.6,
+      "rf": 157.0,
+      "lstm": 172.3,
+      "persistence": 166.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-04-14",
+      "season": "Summer",
+      "actual": 254.0,
+      "xgb": 231.0,
+      "rf": 224.7,
+      "lstm": 214.8,
+      "persistence": 266.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-06-12",
+      "season": "Monsoon",
+      "actual": 44.0,
+      "xgb": 46.9,
+      "rf": 48.6,
+      "lstm": 46.0,
+      "persistence": 47.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-06-21",
+      "season": "Monsoon",
+      "actual": 42.0,
+      "xgb": 40.2,
+      "rf": 38.0,
+      "lstm": 46.0,
+      "persistence": 37.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-02-20",
+      "season": "Winter",
+      "actual": 90.0,
+      "xgb": 98.2,
+      "rf": 102.8,
+      "lstm": 91.0,
+      "persistence": 94.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-05-28",
+      "season": "Summer",
+      "actual": 84.0,
+      "xgb": 86.6,
+      "rf": 92.6,
+      "lstm": 94.9,
+      "persistence": 86.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-03-08",
+      "season": "Summer",
+      "actual": 68.0,
+      "xgb": 67.7,
+      "rf": 68.3,
+      "lstm": 64.3,
+      "persistence": 64.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-05-11",
+      "season": "Summer",
+      "actual": 82.0,
+      "xgb": 76.2,
+      "rf": 75.4,
+      "lstm": 66.4,
+      "persistence": 77.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-06-15",
+      "season": "Monsoon",
+      "actual": 18.0,
+      "xgb": 42.5,
+      "rf": 38.3,
+      "lstm": 60.4,
+      "persistence": 23.3
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-04-08",
+      "season": "Summer",
+      "actual": 49.0,
+      "xgb": 46.6,
+      "rf": 44.5,
+      "lstm": 40.1,
+      "persistence": 37.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-03-23",
+      "season": "Summer",
+      "actual": 98.0,
+      "xgb": 70.4,
+      "rf": 69.3,
+      "lstm": 72.7,
+      "persistence": 72.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-06-06",
+      "season": "Monsoon",
+      "actual": 98.0,
+      "xgb": 97.4,
+      "rf": 96.8,
+      "lstm": 87.5,
+      "persistence": 103.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-05-18",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 63.6,
+      "rf": 65.4,
+      "lstm": 69.3,
+      "persistence": 55.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-04-22",
+      "season": "Summer",
+      "actual": 122.0,
+      "xgb": 107.8,
+      "rf": 110.4,
+      "lstm": 116.0,
+      "persistence": 110.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-01-26",
+      "season": "Winter",
+      "actual": 81.0,
+      "xgb": 84.2,
+      "rf": 81.6,
+      "lstm": 144.1,
+      "persistence": 74.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-01-28",
+      "season": "Winter",
+      "actual": 189.0,
+      "xgb": 157.8,
+      "rf": 159.9,
+      "lstm": 186.9,
+      "persistence": 139.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-03-14",
+      "season": "Summer",
+      "actual": 143.0,
+      "xgb": 115.9,
+      "rf": 118.3,
+      "lstm": 127.6,
+      "persistence": 117.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-03-15",
+      "season": "Summer",
+      "actual": 48.0,
+      "xgb": 52.3,
+      "rf": 50.5,
+      "lstm": 48.1,
+      "persistence": 48.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-05-17",
+      "season": "Summer",
+      "actual": 52.0,
+      "xgb": 42.9,
+      "rf": 40.0,
+      "lstm": 84.3,
+      "persistence": 30.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-03-03",
+      "season": "Summer",
+      "actual": 64.0,
+      "xgb": 56.4,
+      "rf": 57.0,
+      "lstm": 111.2,
+      "persistence": 63.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-01-04",
+      "season": "Winter",
+      "actual": 213.0,
+      "xgb": 196.1,
+      "rf": 195.3,
+      "lstm": null,
+      "persistence": 205.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-04-22",
+      "season": "Summer",
+      "actual": 53.0,
+      "xgb": 56.7,
+      "rf": 56.9,
+      "lstm": 61.0,
+      "persistence": 50.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-29",
+      "season": "Winter",
+      "actual": 112.0,
+      "xgb": 106.6,
+      "rf": 109.6,
+      "lstm": 107.7,
+      "persistence": 115.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-02-22",
+      "season": "Winter",
+      "actual": 65.0,
+      "xgb": 74.6,
+      "rf": 75.0,
+      "lstm": 70.4,
+      "persistence": 76.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-11",
+      "season": "Summer",
+      "actual": 82.0,
+      "xgb": 75.8,
+      "rf": 74.4,
+      "lstm": 74.0,
+      "persistence": 80.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-03-03",
+      "season": "Summer",
+      "actual": 214.0,
+      "xgb": 185.8,
+      "rf": 188.3,
+      "lstm": 234.6,
+      "persistence": 194.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-05-12",
+      "season": "Summer",
+      "actual": 69.0,
+      "xgb": 66.6,
+      "rf": 72.4,
+      "lstm": 62.2,
+      "persistence": 68.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-06-09",
+      "season": "Monsoon",
+      "actual": 72.0,
+      "xgb": 73.1,
+      "rf": 69.9,
+      "lstm": 81.1,
+      "persistence": 63.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-02-01",
+      "season": "Winter",
+      "actual": 172.0,
+      "xgb": 226.0,
+      "rf": 215.3,
+      "lstm": 267.4,
+      "persistence": 204.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-06-18",
+      "season": "Monsoon",
+      "actual": 108.0,
+      "xgb": 106.8,
+      "rf": 93.8,
+      "lstm": 90.9,
+      "persistence": 101.5
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-05-28",
+      "season": "Summer",
+      "actual": 102.0,
+      "xgb": 96.0,
+      "rf": 97.7,
+      "lstm": 85.9,
+      "persistence": 103.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-01-09",
+      "season": "Winter",
+      "actual": 82.0,
+      "xgb": 84.2,
+      "rf": 81.7,
+      "lstm": 87.5,
+      "persistence": 74.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-05-18",
+      "season": "Summer",
+      "actual": 82.0,
+      "xgb": 81.0,
+      "rf": 79.7,
+      "lstm": 73.4,
+      "persistence": 76.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-01-11",
+      "season": "Winter",
+      "actual": 212.0,
+      "xgb": 138.8,
+      "rf": 141.2,
+      "lstm": 191.3,
+      "persistence": 114.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-06-04",
+      "season": "Monsoon",
+      "actual": 31.0,
+      "xgb": 43.1,
+      "rf": 41.4,
+      "lstm": 85.3,
+      "persistence": 19.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-05-21",
+      "season": "Summer",
+      "actual": 119.0,
+      "xgb": 114.3,
+      "rf": 116.5,
+      "lstm": 131.2,
+      "persistence": 110.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-02-13",
+      "season": "Winter",
+      "actual": 323.0,
+      "xgb": 297.1,
+      "rf": 295.9,
+      "lstm": 290.5,
+      "persistence": 303.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-02-11",
+      "season": "Winter",
+      "actual": 80.0,
+      "xgb": 87.3,
+      "rf": 86.5,
+      "lstm": 79.7,
+      "persistence": 87.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-03-09",
+      "season": "Summer",
+      "actual": 125.0,
+      "xgb": 127.4,
+      "rf": 129.6,
+      "lstm": 132.1,
+      "persistence": 138.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-05-03",
+      "season": "Summer",
+      "actual": 66.0,
+      "xgb": 69.3,
+      "rf": 74.5,
+      "lstm": 53.9,
+      "persistence": 71.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-02-09",
+      "season": "Winter",
+      "actual": 134.0,
+      "xgb": 146.0,
+      "rf": 155.7,
+      "lstm": 166.2,
+      "persistence": 142.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-05-10",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 77.5,
+      "rf": 77.0,
+      "lstm": 73.9,
+      "persistence": 78.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-02-26",
+      "season": "Winter",
+      "actual": 112.0,
+      "xgb": 94.3,
+      "rf": 94.1,
+      "lstm": 98.6,
+      "persistence": 83.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-02-03",
+      "season": "Winter",
+      "actual": 94.0,
+      "xgb": 108.3,
+      "rf": 106.4,
+      "lstm": 162.2,
+      "persistence": 86.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-02-02",
+      "season": "Winter",
+      "actual": 86.0,
+      "xgb": 91.2,
+      "rf": 89.0,
+      "lstm": 145.0,
+      "persistence": 80.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-02-03",
+      "season": "Winter",
+      "actual": 184.0,
+      "xgb": 163.4,
+      "rf": 159.1,
+      "lstm": 217.0,
+      "persistence": 156.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-06-10",
+      "season": "Monsoon",
+      "actual": 108.0,
+      "xgb": 99.7,
+      "rf": 102.6,
+      "lstm": 96.4,
+      "persistence": 108.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-04-05",
+      "season": "Summer",
+      "actual": 145.0,
+      "xgb": 172.8,
+      "rf": 174.1,
+      "lstm": 180.6,
+      "persistence": 152.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-02-26",
+      "season": "Winter",
+      "actual": 111.0,
+      "xgb": 117.5,
+      "rf": 114.3,
+      "lstm": 130.7,
+      "persistence": 115.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-04-19",
+      "season": "Summer",
+      "actual": 142.0,
+      "xgb": 110.4,
+      "rf": 116.6,
+      "lstm": 115.8,
+      "persistence": 120.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-04-14",
+      "season": "Summer",
+      "actual": 71.0,
+      "xgb": 57.1,
+      "rf": 57.6,
+      "lstm": 53.8,
+      "persistence": 56.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-05-13",
+      "season": "Summer",
+      "actual": 124.0,
+      "xgb": 142.3,
+      "rf": 171.2,
+      "lstm": 175.6,
+      "persistence": 132.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-01-10",
+      "season": "Winter",
+      "actual": 72.0,
+      "xgb": 79.7,
+      "rf": 78.0,
+      "lstm": 82.3,
+      "persistence": 74.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-15",
+      "season": "Winter",
+      "actual": 114.0,
+      "xgb": 99.1,
+      "rf": 101.4,
+      "lstm": 95.1,
+      "persistence": 111.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-03-31",
+      "season": "Summer",
+      "actual": 80.0,
+      "xgb": 81.1,
+      "rf": 78.3,
+      "lstm": 113.2,
+      "persistence": 81.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-02-06",
+      "season": "Winter",
+      "actual": 322.0,
+      "xgb": 364.1,
+      "rf": 320.6,
+      "lstm": null,
+      "persistence": 387.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-06-27",
+      "season": "Monsoon",
+      "actual": 106.0,
+      "xgb": 103.3,
+      "rf": 107.9,
+      "lstm": 84.2,
+      "persistence": 108.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-03-20",
+      "season": "Summer",
+      "actual": 80.0,
+      "xgb": 85.7,
+      "rf": 84.0,
+      "lstm": 70.7,
+      "persistence": 95.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-06-28",
+      "season": "Monsoon",
+      "actual": 56.0,
+      "xgb": 51.0,
+      "rf": 50.9,
+      "lstm": 52.7,
+      "persistence": 49.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-05-14",
+      "season": "Summer",
+      "actual": 44.0,
+      "xgb": 57.6,
+      "rf": 55.9,
+      "lstm": 54.4,
+      "persistence": 50.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-04-26",
+      "season": "Summer",
+      "actual": 103.0,
+      "xgb": 124.9,
+      "rf": 122.5,
+      "lstm": 130.5,
+      "persistence": 113.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-10",
+      "season": "Summer",
+      "actual": 126.0,
+      "xgb": 127.3,
+      "rf": 119.7,
+      "lstm": 141.3,
+      "persistence": 111.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-01-22",
+      "season": "Winter",
+      "actual": 273.0,
+      "xgb": 348.3,
+      "rf": 351.8,
+      "lstm": 335.2,
+      "persistence": 378.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-03-07",
+      "season": "Summer",
+      "actual": 92.0,
+      "xgb": 101.6,
+      "rf": 105.2,
+      "lstm": 95.5,
+      "persistence": 117.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-01-02",
+      "season": "Winter",
+      "actual": 116.0,
+      "xgb": 122.9,
+      "rf": 127.9,
+      "lstm": null,
+      "persistence": 149.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-01-15",
+      "season": "Winter",
+      "actual": 152.0,
+      "xgb": 174.8,
+      "rf": 166.3,
+      "lstm": 167.3,
+      "persistence": 142.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-05-04",
+      "season": "Summer",
+      "actual": 143.0,
+      "xgb": 123.4,
+      "rf": 132.4,
+      "lstm": 119.6,
+      "persistence": 130.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 122.0,
+      "xgb": 142.4,
+      "rf": 144.8,
+      "lstm": 136.2,
+      "persistence": 149.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-05-09",
+      "season": "Summer",
+      "actual": 78.0,
+      "xgb": 77.4,
+      "rf": 76.3,
+      "lstm": 68.6,
+      "persistence": 76.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-03-07",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 90.0,
+      "rf": 91.4,
+      "lstm": 81.2,
+      "persistence": 85.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-03-06",
+      "season": "Summer",
+      "actual": 107.0,
+      "xgb": 99.0,
+      "rf": 102.3,
+      "lstm": 127.6,
+      "persistence": 102.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-03-05",
+      "season": "Summer",
+      "actual": 100.0,
+      "xgb": 117.8,
+      "rf": 119.0,
+      "lstm": 109.6,
+      "persistence": 117.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-05-15",
+      "season": "Summer",
+      "actual": 143.0,
+      "xgb": 156.6,
+      "rf": 156.6,
+      "lstm": 157.2,
+      "persistence": 142.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-06-20",
+      "season": "Monsoon",
+      "actual": 55.0,
+      "xgb": 56.6,
+      "rf": 58.5,
+      "lstm": 54.5,
+      "persistence": 61.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-06-29",
+      "season": "Monsoon",
+      "actual": 46.0,
+      "xgb": 51.6,
+      "rf": 52.6,
+      "lstm": 57.1,
+      "persistence": 47.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-01-21",
+      "season": "Winter",
+      "actual": 63.0,
+      "xgb": 66.9,
+      "rf": 70.6,
+      "lstm": 73.8,
+      "persistence": 63.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-04-11",
+      "season": "Summer",
+      "actual": 101.0,
+      "xgb": 112.5,
+      "rf": 100.5,
+      "lstm": 116.7,
+      "persistence": 89.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-02-09",
+      "season": "Winter",
+      "actual": 328.0,
+      "xgb": 321.1,
+      "rf": 322.4,
+      "lstm": 307.1,
+      "persistence": 310.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-03-09",
+      "season": "Summer",
+      "actual": 163.0,
+      "xgb": 109.9,
+      "rf": 110.2,
+      "lstm": 139.0,
+      "persistence": 128.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-06-03",
+      "season": "Monsoon",
+      "actual": 39.0,
+      "xgb": 44.6,
+      "rf": 47.7,
+      "lstm": 51.3,
+      "persistence": 40.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-01-19",
+      "season": "Winter",
+      "actual": 88.0,
+      "xgb": 68.7,
+      "rf": 70.2,
+      "lstm": null,
+      "persistence": 80.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-06-25",
+      "season": "Monsoon",
+      "actual": 83.0,
+      "xgb": 79.8,
+      "rf": 82.7,
+      "lstm": 73.6,
+      "persistence": 59.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-01-12",
+      "season": "Winter",
+      "actual": 126.0,
+      "xgb": 124.2,
+      "rf": 123.6,
+      "lstm": 134.3,
+      "persistence": 121.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-05-06",
+      "season": "Summer",
+      "actual": 92.0,
+      "xgb": 71.3,
+      "rf": 72.4,
+      "lstm": 63.0,
+      "persistence": 78.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-04-16",
+      "season": "Summer",
+      "actual": 51.0,
+      "xgb": 94.6,
+      "rf": 106.9,
+      "lstm": 134.9,
+      "persistence": 109.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-05-18",
+      "season": "Summer",
+      "actual": 95.0,
+      "xgb": 75.9,
+      "rf": 74.5,
+      "lstm": 69.2,
+      "persistence": 79.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-04-25",
+      "season": "Summer",
+      "actual": 101.0,
+      "xgb": 102.2,
+      "rf": 101.2,
+      "lstm": 104.1,
+      "persistence": 98.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-04-05",
+      "season": "Summer",
+      "actual": 57.9,
+      "xgb": 71.7,
+      "rf": 76.9,
+      "lstm": 75.1,
+      "persistence": 60.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-05-21",
+      "season": "Summer",
+      "actual": 114.0,
+      "xgb": 103.7,
+      "rf": 109.0,
+      "lstm": 93.9,
+      "persistence": 109.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-06-02",
+      "season": "Monsoon",
+      "actual": 94.0,
+      "xgb": 102.4,
+      "rf": 103.7,
+      "lstm": 119.0,
+      "persistence": 106.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-18",
+      "season": "Summer",
+      "actual": 95.0,
+      "xgb": 111.6,
+      "rf": 112.8,
+      "lstm": 104.1,
+      "persistence": 102.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-06-20",
+      "season": "Monsoon",
+      "actual": 50.0,
+      "xgb": 59.4,
+      "rf": 60.1,
+      "lstm": 41.5,
+      "persistence": 55.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-04-03",
+      "season": "Summer",
+      "actual": 67.0,
+      "xgb": 65.3,
+      "rf": 70.6,
+      "lstm": 59.7,
+      "persistence": 69.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-06-23",
+      "season": "Monsoon",
+      "actual": 102.0,
+      "xgb": 104.0,
+      "rf": 109.9,
+      "lstm": 106.2,
+      "persistence": 109.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-03-19",
+      "season": "Summer",
+      "actual": 135.0,
+      "xgb": 159.6,
+      "rf": 154.6,
+      "lstm": 214.8,
+      "persistence": 163.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-02-12",
+      "season": "Winter",
+      "actual": 144.0,
+      "xgb": 137.5,
+      "rf": 137.9,
+      "lstm": 164.0,
+      "persistence": 136.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-03-10",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 69.5,
+      "rf": 73.0,
+      "lstm": 64.9,
+      "persistence": 70.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-02-06",
+      "season": "Winter",
+      "actual": 136.0,
+      "xgb": 195.2,
+      "rf": 198.6,
+      "lstm": 189.3,
+      "persistence": 186.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-01-05",
+      "season": "Winter",
+      "actual": 108.0,
+      "xgb": 136.5,
+      "rf": 136.8,
+      "lstm": null,
+      "persistence": 128.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-04-26",
+      "season": "Summer",
+      "actual": 56.0,
+      "xgb": 67.4,
+      "rf": 66.5,
+      "lstm": 63.8,
+      "persistence": 71.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-01-27",
+      "season": "Winter",
+      "actual": 309.0,
+      "xgb": 314.8,
+      "rf": 320.2,
+      "lstm": 321.5,
+      "persistence": 304.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-05-13",
+      "season": "Summer",
+      "actual": 127.0,
+      "xgb": 118.2,
+      "rf": 121.8,
+      "lstm": 118.9,
+      "persistence": 117.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-06-05",
+      "season": "Monsoon",
+      "actual": 41.0,
+      "xgb": 82.0,
+      "rf": 70.4,
+      "lstm": 71.8,
+      "persistence": 56.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-03-05",
+      "season": "Summer",
+      "actual": 134.0,
+      "xgb": 118.8,
+      "rf": 122.9,
+      "lstm": 122.6,
+      "persistence": 129.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-03-09",
+      "season": "Summer",
+      "actual": 61.0,
+      "xgb": 68.3,
+      "rf": 67.4,
+      "lstm": 61.8,
+      "persistence": 65.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-01-14",
+      "season": "Winter",
+      "actual": 338.0,
+      "xgb": 305.2,
+      "rf": 305.9,
+      "lstm": 326.1,
+      "persistence": 286.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-13",
+      "season": "Summer",
+      "actual": 81.0,
+      "xgb": 88.0,
+      "rf": 83.4,
+      "lstm": 86.9,
+      "persistence": 66.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-02-06",
+      "season": "Winter",
+      "actual": 44.0,
+      "xgb": 50.4,
+      "rf": 50.9,
+      "lstm": 52.5,
+      "persistence": 47.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-06-25",
+      "season": "Monsoon",
+      "actual": 79.0,
+      "xgb": 68.2,
+      "rf": 67.6,
+      "lstm": null,
+      "persistence": 75.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-02-07",
+      "season": "Winter",
+      "actual": 119.0,
+      "xgb": 125.1,
+      "rf": 124.8,
+      "lstm": 141.7,
+      "persistence": 114.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-04-29",
+      "season": "Summer",
+      "actual": 68.0,
+      "xgb": 73.1,
+      "rf": 71.1,
+      "lstm": 70.8,
+      "persistence": 77.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-03-02",
+      "season": "Summer",
+      "actual": 460.0,
+      "xgb": 505.0,
+      "rf": 548.8,
+      "lstm": 540.9,
+      "persistence": 508.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-05-13",
+      "season": "Summer",
+      "actual": 95.0,
+      "xgb": 86.7,
+      "rf": 92.5,
+      "lstm": 105.6,
+      "persistence": 67.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-01-28",
+      "season": "Winter",
+      "actual": 218.0,
+      "xgb": 191.8,
+      "rf": 215.9,
+      "lstm": 232.5,
+      "persistence": 302.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-02-13",
+      "season": "Winter",
+      "actual": 254.0,
+      "xgb": 234.3,
+      "rf": 226.0,
+      "lstm": 266.9,
+      "persistence": 240.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-10",
+      "season": "Summer",
+      "actual": 92.0,
+      "xgb": 73.5,
+      "rf": 70.5,
+      "lstm": 69.2,
+      "persistence": 77.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-02-22",
+      "season": "Winter",
+      "actual": 68.0,
+      "xgb": 75.3,
+      "rf": 81.4,
+      "lstm": 75.0,
+      "persistence": 72.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-03-08",
+      "season": "Summer",
+      "actual": 42.0,
+      "xgb": 43.8,
+      "rf": 45.1,
+      "lstm": 38.7,
+      "persistence": 35.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-06-28",
+      "season": "Monsoon",
+      "actual": 48.0,
+      "xgb": 41.1,
+      "rf": 42.2,
+      "lstm": 66.4,
+      "persistence": 36.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-05-27",
+      "season": "Summer",
+      "actual": 121.0,
+      "xgb": 112.2,
+      "rf": 120.6,
+      "lstm": 105.7,
+      "persistence": 116.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-02-09",
+      "season": "Winter",
+      "actual": 112.0,
+      "xgb": 107.8,
+      "rf": 105.4,
+      "lstm": 137.0,
+      "persistence": 109.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-01-23",
+      "season": "Winter",
+      "actual": 248.0,
+      "xgb": 251.0,
+      "rf": 253.4,
+      "lstm": 265.6,
+      "persistence": 260.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-02-22",
+      "season": "Winter",
+      "actual": 118.0,
+      "xgb": 119.5,
+      "rf": 117.7,
+      "lstm": 148.0,
+      "persistence": 83.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-03-07",
+      "season": "Summer",
+      "actual": 75.0,
+      "xgb": 80.6,
+      "rf": 89.5,
+      "lstm": 71.3,
+      "persistence": 66.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-02-03",
+      "season": "Winter",
+      "actual": 315.0,
+      "xgb": 302.8,
+      "rf": 305.5,
+      "lstm": 296.9,
+      "persistence": 238.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-03-19",
+      "season": "Summer",
+      "actual": 473.0,
+      "xgb": 432.1,
+      "rf": 382.1,
+      "lstm": 474.3,
+      "persistence": 650.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-03-24",
+      "season": "Summer",
+      "actual": 70.0,
+      "xgb": 103.6,
+      "rf": 104.1,
+      "lstm": 94.0,
+      "persistence": 106.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-02-13",
+      "season": "Winter",
+      "actual": 235.0,
+      "xgb": 210.4,
+      "rf": 213.4,
+      "lstm": 209.9,
+      "persistence": 155.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-02-18",
+      "season": "Winter",
+      "actual": 141.0,
+      "xgb": 144.5,
+      "rf": 148.2,
+      "lstm": 170.1,
+      "persistence": 136.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-03-12",
+      "season": "Summer",
+      "actual": 72.0,
+      "xgb": 74.5,
+      "rf": 80.2,
+      "lstm": 81.8,
+      "persistence": 89.5
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-04",
+      "season": "Winter",
+      "actual": 118.0,
+      "xgb": 114.6,
+      "rf": 117.8,
+      "lstm": null,
+      "persistence": 95.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-02-06",
+      "season": "Winter",
+      "actual": 124.0,
+      "xgb": 151.7,
+      "rf": 150.6,
+      "lstm": 121.2,
+      "persistence": 121.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-08",
+      "season": "Summer",
+      "actual": 74.0,
+      "xgb": 72.1,
+      "rf": 66.7,
+      "lstm": 73.6,
+      "persistence": 64.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-24",
+      "season": "Summer",
+      "actual": 121.0,
+      "xgb": 150.2,
+      "rf": 148.2,
+      "lstm": 165.2,
+      "persistence": 143.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-03-02",
+      "season": "Summer",
+      "actual": 194.0,
+      "xgb": 177.6,
+      "rf": 173.3,
+      "lstm": 213.7,
+      "persistence": 168.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-01-16",
+      "season": "Winter",
+      "actual": 62.0,
+      "xgb": 78.3,
+      "rf": 83.9,
+      "lstm": 78.2,
+      "persistence": 74.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-01-25",
+      "season": "Winter",
+      "actual": 332.0,
+      "xgb": 343.9,
+      "rf": 339.9,
+      "lstm": 346.1,
+      "persistence": 363.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-01-11",
+      "season": "Winter",
+      "actual": 313.0,
+      "xgb": 315.3,
+      "rf": 307.4,
+      "lstm": 298.2,
+      "persistence": 290.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-01-28",
+      "season": "Winter",
+      "actual": 72.0,
+      "xgb": 84.9,
+      "rf": 106.8,
+      "lstm": 103.2,
+      "persistence": 142.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-05-21",
+      "season": "Summer",
+      "actual": 97.0,
+      "xgb": 86.1,
+      "rf": 84.2,
+      "lstm": 77.4,
+      "persistence": 93.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-03-16",
+      "season": "Summer",
+      "actual": 138.0,
+      "xgb": 122.3,
+      "rf": 126.6,
+      "lstm": 144.8,
+      "persistence": 107.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-03-09",
+      "season": "Summer",
+      "actual": 186.0,
+      "xgb": 130.1,
+      "rf": 125.3,
+      "lstm": 152.7,
+      "persistence": 138.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-02-25",
+      "season": "Winter",
+      "actual": 241.0,
+      "xgb": 208.6,
+      "rf": 207.1,
+      "lstm": 211.3,
+      "persistence": 183.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-02-16",
+      "season": "Winter",
+      "actual": 159.0,
+      "xgb": 136.9,
+      "rf": 134.2,
+      "lstm": 140.0,
+      "persistence": 133.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-05-17",
+      "season": "Summer",
+      "actual": 55.0,
+      "xgb": 58.9,
+      "rf": 53.2,
+      "lstm": 57.6,
+      "persistence": 48.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-01-25",
+      "season": "Winter",
+      "actual": 253.0,
+      "xgb": 206.2,
+      "rf": 205.2,
+      "lstm": 202.8,
+      "persistence": 182.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-02-06",
+      "season": "Winter",
+      "actual": 235.0,
+      "xgb": 219.6,
+      "rf": 204.5,
+      "lstm": 270.9,
+      "persistence": 226.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-02-24",
+      "season": "Winter",
+      "actual": 53.0,
+      "xgb": 69.7,
+      "rf": 71.2,
+      "lstm": 75.0,
+      "persistence": 68.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-03-07",
+      "season": "Summer",
+      "actual": 88.0,
+      "xgb": 82.4,
+      "rf": 83.3,
+      "lstm": 82.9,
+      "persistence": 86.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-04-04",
+      "season": "Summer",
+      "actual": 158.0,
+      "xgb": 201.7,
+      "rf": 190.1,
+      "lstm": 225.6,
+      "persistence": 222.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-04-24",
+      "season": "Summer",
+      "actual": 121.0,
+      "xgb": 126.2,
+      "rf": 125.0,
+      "lstm": 146.9,
+      "persistence": 124.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-03-20",
+      "season": "Summer",
+      "actual": 210.0,
+      "xgb": 133.6,
+      "rf": 133.1,
+      "lstm": 184.5,
+      "persistence": 135.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-04-04",
+      "season": "Summer",
+      "actual": 57.4,
+      "xgb": 63.4,
+      "rf": 59.2,
+      "lstm": 118.0,
+      "persistence": 59.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-01-03",
+      "season": "Winter",
+      "actual": 225.0,
+      "xgb": 194.1,
+      "rf": 199.4,
+      "lstm": null,
+      "persistence": 221.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-05-27",
+      "season": "Summer",
+      "actual": 79.0,
+      "xgb": 84.4,
+      "rf": 80.6,
+      "lstm": 82.3,
+      "persistence": 77.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-01-03",
+      "season": "Winter",
+      "actual": 47.0,
+      "xgb": 79.0,
+      "rf": 79.4,
+      "lstm": null,
+      "persistence": 76.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-05-06",
+      "season": "Summer",
+      "actual": 81.0,
+      "xgb": 86.2,
+      "rf": 82.9,
+      "lstm": 99.1,
+      "persistence": 75.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-06-17",
+      "season": "Monsoon",
+      "actual": 75.0,
+      "xgb": 91.0,
+      "rf": 93.3,
+      "lstm": 96.5,
+      "persistence": 73.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-04-29",
+      "season": "Summer",
+      "actual": 132.0,
+      "xgb": 89.0,
+      "rf": 82.5,
+      "lstm": 98.4,
+      "persistence": 84.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-03-06",
+      "season": "Summer",
+      "actual": 126.0,
+      "xgb": 129.5,
+      "rf": 137.1,
+      "lstm": 127.2,
+      "persistence": 134.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-01-01",
+      "season": "Winter",
+      "actual": 137.0,
+      "xgb": 149.9,
+      "rf": 155.6,
+      "lstm": null,
+      "persistence": 178.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-02-14",
+      "season": "Winter",
+      "actual": 214.0,
+      "xgb": 225.8,
+      "rf": 247.1,
+      "lstm": 232.7,
+      "persistence": 192.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-02-28",
+      "season": "Winter",
+      "actual": 180.0,
+      "xgb": 161.8,
+      "rf": 170.3,
+      "lstm": 189.3,
+      "persistence": 121.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-06-14",
+      "season": "Monsoon",
+      "actual": 97.0,
+      "xgb": 93.2,
+      "rf": 93.0,
+      "lstm": 110.9,
+      "persistence": 96.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-02-21",
+      "season": "Winter",
+      "actual": 108.0,
+      "xgb": 142.0,
+      "rf": 158.9,
+      "lstm": 142.9,
+      "persistence": 135.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-25",
+      "season": "Summer",
+      "actual": 97.0,
+      "xgb": 101.1,
+      "rf": 94.4,
+      "lstm": 113.3,
+      "persistence": 91.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-03-16",
+      "season": "Summer",
+      "actual": 104.0,
+      "xgb": 112.8,
+      "rf": 113.2,
+      "lstm": 104.5,
+      "persistence": 103.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-02-13",
+      "season": "Winter",
+      "actual": 94.0,
+      "xgb": 100.0,
+      "rf": 100.9,
+      "lstm": 116.1,
+      "persistence": 102.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-06-13",
+      "season": "Monsoon",
+      "actual": 80.0,
+      "xgb": 79.6,
+      "rf": 94.3,
+      "lstm": 53.0,
+      "persistence": 112.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-04-03",
+      "season": "Summer",
+      "actual": 164.0,
+      "xgb": 165.3,
+      "rf": 158.1,
+      "lstm": null,
+      "persistence": 158.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-06-25",
+      "season": "Monsoon",
+      "actual": 25.0,
+      "xgb": 41.9,
+      "rf": 37.1,
+      "lstm": 59.1,
+      "persistence": 19.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-04-06",
+      "season": "Summer",
+      "actual": 55.0,
+      "xgb": 62.5,
+      "rf": 59.6,
+      "lstm": 43.8,
+      "persistence": 57.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-05-21",
+      "season": "Summer",
+      "actual": 45.0,
+      "xgb": 36.1,
+      "rf": 40.3,
+      "lstm": 22.9,
+      "persistence": 47.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-02-14",
+      "season": "Winter",
+      "actual": 82.0,
+      "xgb": 81.8,
+      "rf": 83.1,
+      "lstm": 65.6,
+      "persistence": 83.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-06-18",
+      "season": "Monsoon",
+      "actual": 50.0,
+      "xgb": 45.5,
+      "rf": 51.5,
+      "lstm": 45.3,
+      "persistence": 47.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-04-28",
+      "season": "Summer",
+      "actual": 159.0,
+      "xgb": 118.9,
+      "rf": 115.1,
+      "lstm": 117.2,
+      "persistence": 111.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-06-11",
+      "season": "Monsoon",
+      "actual": 152.0,
+      "xgb": 135.1,
+      "rf": 140.5,
+      "lstm": 139.1,
+      "persistence": 142.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-04-04",
+      "season": "Summer",
+      "actual": 66.0,
+      "xgb": 77.5,
+      "rf": 77.8,
+      "lstm": 69.6,
+      "persistence": 67.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-03-11",
+      "season": "Summer",
+      "actual": 90.0,
+      "xgb": 87.7,
+      "rf": 90.6,
+      "lstm": 85.6,
+      "persistence": 94.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-02-04",
+      "season": "Winter",
+      "actual": 222.0,
+      "xgb": 195.7,
+      "rf": 187.0,
+      "lstm": 235.5,
+      "persistence": 184.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-01-03",
+      "season": "Winter",
+      "actual": 64.0,
+      "xgb": 78.1,
+      "rf": 75.1,
+      "lstm": null,
+      "persistence": 74.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-06-24",
+      "season": "Monsoon",
+      "actual": 59.0,
+      "xgb": 54.8,
+      "rf": 54.9,
+      "lstm": 59.1,
+      "persistence": 55.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-04-09",
+      "season": "Summer",
+      "actual": 53.0,
+      "xgb": 52.8,
+      "rf": 55.6,
+      "lstm": 62.0,
+      "persistence": 52.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-01-24",
+      "season": "Winter",
+      "actual": 99.0,
+      "xgb": 80.7,
+      "rf": 85.5,
+      "lstm": 92.3,
+      "persistence": 75.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-03-28",
+      "season": "Summer",
+      "actual": 128.0,
+      "xgb": 117.7,
+      "rf": 122.0,
+      "lstm": null,
+      "persistence": 139.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-04-05",
+      "season": "Summer",
+      "actual": 106.0,
+      "xgb": 110.0,
+      "rf": 105.2,
+      "lstm": 115.0,
+      "persistence": 99.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-02-07",
+      "season": "Winter",
+      "actual": 315.0,
+      "xgb": 316.2,
+      "rf": 320.1,
+      "lstm": 319.9,
+      "persistence": 307.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-03-20",
+      "season": "Summer",
+      "actual": 66.0,
+      "xgb": 83.6,
+      "rf": 86.3,
+      "lstm": 82.4,
+      "persistence": 91.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-02-24",
+      "season": "Winter",
+      "actual": 170.0,
+      "xgb": 200.7,
+      "rf": 202.1,
+      "lstm": 201.0,
+      "persistence": 176.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-02-05",
+      "season": "Winter",
+      "actual": 83.0,
+      "xgb": 97.5,
+      "rf": 94.2,
+      "lstm": 100.1,
+      "persistence": 98.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-05-02",
+      "season": "Summer",
+      "actual": 53.0,
+      "xgb": 58.1,
+      "rf": 55.9,
+      "lstm": 60.2,
+      "persistence": 53.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-04-07",
+      "season": "Summer",
+      "actual": 77.0,
+      "xgb": 90.3,
+      "rf": 90.5,
+      "lstm": 113.3,
+      "persistence": 75.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-01-19",
+      "season": "Winter",
+      "actual": 111.0,
+      "xgb": 110.1,
+      "rf": 111.8,
+      "lstm": 114.0,
+      "persistence": 111.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-02-02",
+      "season": "Winter",
+      "actual": 76.0,
+      "xgb": 74.7,
+      "rf": 75.6,
+      "lstm": 84.9,
+      "persistence": 67.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-06-24",
+      "season": "Monsoon",
+      "actual": 102.0,
+      "xgb": 94.7,
+      "rf": 98.8,
+      "lstm": 105.4,
+      "persistence": 86.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-02-16",
+      "season": "Winter",
+      "actual": 115.0,
+      "xgb": 111.6,
+      "rf": 111.7,
+      "lstm": 117.5,
+      "persistence": 117.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-02-29",
+      "season": "Winter",
+      "actual": 80.0,
+      "xgb": 78.2,
+      "rf": 84.8,
+      "lstm": 77.9,
+      "persistence": 72.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-03-30",
+      "season": "Summer",
+      "actual": 81.0,
+      "xgb": 86.6,
+      "rf": 81.0,
+      "lstm": 116.1,
+      "persistence": 74.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-06-19",
+      "season": "Monsoon",
+      "actual": 172.0,
+      "xgb": 158.3,
+      "rf": 189.5,
+      "lstm": 183.6,
+      "persistence": 148.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-03-24",
+      "season": "Summer",
+      "actual": 35.0,
+      "xgb": 46.3,
+      "rf": 48.9,
+      "lstm": 62.9,
+      "persistence": 36.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-23",
+      "season": "Winter",
+      "actual": 125.0,
+      "xgb": 114.3,
+      "rf": 112.3,
+      "lstm": 122.9,
+      "persistence": 106.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-02-20",
+      "season": "Winter",
+      "actual": 120.0,
+      "xgb": 136.7,
+      "rf": 136.9,
+      "lstm": 151.2,
+      "persistence": 175.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-03-17",
+      "season": "Summer",
+      "actual": 67.0,
+      "xgb": 84.5,
+      "rf": 84.8,
+      "lstm": 79.0,
+      "persistence": 74.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-14",
+      "season": "Winter",
+      "actual": 111.0,
+      "xgb": 123.6,
+      "rf": 125.1,
+      "lstm": 121.3,
+      "persistence": 121.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-02-21",
+      "season": "Winter",
+      "actual": 78.0,
+      "xgb": 84.4,
+      "rf": 85.2,
+      "lstm": 77.9,
+      "persistence": 90.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-02-24",
+      "season": "Winter",
+      "actual": 88.0,
+      "xgb": 112.5,
+      "rf": 114.3,
+      "lstm": 142.2,
+      "persistence": 113.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-02-20",
+      "season": "Winter",
+      "actual": 269.0,
+      "xgb": 278.6,
+      "rf": 276.3,
+      "lstm": 276.7,
+      "persistence": 256.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-03-18",
+      "season": "Summer",
+      "actual": 122.0,
+      "xgb": 127.7,
+      "rf": 124.9,
+      "lstm": 123.9,
+      "persistence": 123.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-04-10",
+      "season": "Summer",
+      "actual": 62.0,
+      "xgb": 79.3,
+      "rf": 77.4,
+      "lstm": 84.0,
+      "persistence": 79.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-01-07",
+      "season": "Winter",
+      "actual": 157.0,
+      "xgb": 261.7,
+      "rf": 268.9,
+      "lstm": 307.5,
+      "persistence": 285.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-03-16",
+      "season": "Summer",
+      "actual": 145.0,
+      "xgb": 139.5,
+      "rf": 133.9,
+      "lstm": 181.5,
+      "persistence": 125.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-04-13",
+      "season": "Summer",
+      "actual": 113.0,
+      "xgb": 93.3,
+      "rf": 90.1,
+      "lstm": 119.4,
+      "persistence": 83.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-03-22",
+      "season": "Summer",
+      "actual": 85.0,
+      "xgb": 89.8,
+      "rf": 90.9,
+      "lstm": 78.5,
+      "persistence": 99.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-04-13",
+      "season": "Summer",
+      "actual": 50.0,
+      "xgb": 49.8,
+      "rf": 51.6,
+      "lstm": 48.2,
+      "persistence": 47.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-05-16",
+      "season": "Summer",
+      "actual": 60.0,
+      "xgb": 55.5,
+      "rf": 57.5,
+      "lstm": 43.9,
+      "persistence": 59.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-06",
+      "season": "Summer",
+      "actual": 56.0,
+      "xgb": 57.4,
+      "rf": 59.1,
+      "lstm": 56.6,
+      "persistence": 60.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-04-13",
+      "season": "Summer",
+      "actual": 143.0,
+      "xgb": 133.1,
+      "rf": 134.6,
+      "lstm": 132.7,
+      "persistence": 149.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-06-29",
+      "season": "Monsoon",
+      "actual": 54.0,
+      "xgb": 64.0,
+      "rf": 69.3,
+      "lstm": 69.0,
+      "persistence": 68.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-02-26",
+      "season": "Winter",
+      "actual": 58.0,
+      "xgb": 69.9,
+      "rf": 73.4,
+      "lstm": 109.7,
+      "persistence": 78.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-06-16",
+      "season": "Monsoon",
+      "actual": 29.0,
+      "xgb": 41.2,
+      "rf": 37.1,
+      "lstm": 27.9,
+      "persistence": 31.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-01-29",
+      "season": "Winter",
+      "actual": 137.0,
+      "xgb": 165.3,
+      "rf": 157.1,
+      "lstm": 190.1,
+      "persistence": 189.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-04-23",
+      "season": "Summer",
+      "actual": 36.0,
+      "xgb": 47.2,
+      "rf": 48.0,
+      "lstm": 44.2,
+      "persistence": 36.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-05-17",
+      "season": "Summer",
+      "actual": 76.0,
+      "xgb": 64.0,
+      "rf": 70.0,
+      "lstm": 52.5,
+      "persistence": 68.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-01-28",
+      "season": "Winter",
+      "actual": 59.0,
+      "xgb": 70.2,
+      "rf": 71.1,
+      "lstm": 73.9,
+      "persistence": 65.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-03-08",
+      "season": "Summer",
+      "actual": 138.0,
+      "xgb": 164.8,
+      "rf": 162.9,
+      "lstm": 170.7,
+      "persistence": 156.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-04-29",
+      "season": "Summer",
+      "actual": 57.0,
+      "xgb": 54.7,
+      "rf": 56.0,
+      "lstm": 53.4,
+      "persistence": 57.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-03-12",
+      "season": "Summer",
+      "actual": 148.0,
+      "xgb": 228.4,
+      "rf": 213.5,
+      "lstm": 246.4,
+      "persistence": 226.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-04-23",
+      "season": "Summer",
+      "actual": 69.0,
+      "xgb": 68.5,
+      "rf": 71.2,
+      "lstm": 74.7,
+      "persistence": 63.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-05-14",
+      "season": "Summer",
+      "actual": 110.0,
+      "xgb": 106.2,
+      "rf": 109.1,
+      "lstm": 109.3,
+      "persistence": 107.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-05-09",
+      "season": "Summer",
+      "actual": 122.0,
+      "xgb": 102.3,
+      "rf": 104.3,
+      "lstm": 108.1,
+      "persistence": 103.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-04-19",
+      "season": "Summer",
+      "actual": 78.0,
+      "xgb": 79.5,
+      "rf": 83.5,
+      "lstm": 74.5,
+      "persistence": 78.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-03-27",
+      "season": "Summer",
+      "actual": 61.0,
+      "xgb": 59.7,
+      "rf": 58.2,
+      "lstm": 65.8,
+      "persistence": 52.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-06-05",
+      "season": "Monsoon",
+      "actual": 46.0,
+      "xgb": 55.8,
+      "rf": 54.1,
+      "lstm": 44.3,
+      "persistence": 66.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-05-15",
+      "season": "Summer",
+      "actual": 32.0,
+      "xgb": 51.0,
+      "rf": 50.1,
+      "lstm": 50.9,
+      "persistence": 44.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-03-02",
+      "season": "Summer",
+      "actual": 194.0,
+      "xgb": 230.8,
+      "rf": 217.8,
+      "lstm": 243.6,
+      "persistence": 222.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-01-16",
+      "season": "Winter",
+      "actual": 234.0,
+      "xgb": 255.3,
+      "rf": 252.7,
+      "lstm": 258.1,
+      "persistence": 307.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-03-16",
+      "season": "Summer",
+      "actual": 138.0,
+      "xgb": 117.9,
+      "rf": 127.6,
+      "lstm": 130.1,
+      "persistence": 117.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-05-25",
+      "season": "Summer",
+      "actual": 103.0,
+      "xgb": 96.8,
+      "rf": 93.2,
+      "lstm": 88.4,
+      "persistence": 100.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-02-22",
+      "season": "Winter",
+      "actual": 187.0,
+      "xgb": 124.9,
+      "rf": 129.3,
+      "lstm": 159.8,
+      "persistence": 94.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-02-05",
+      "season": "Winter",
+      "actual": 95.0,
+      "xgb": 123.4,
+      "rf": 121.7,
+      "lstm": 122.7,
+      "persistence": 108.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-03-19",
+      "season": "Summer",
+      "actual": 69.0,
+      "xgb": 81.2,
+      "rf": 80.2,
+      "lstm": null,
+      "persistence": 63.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-01-07",
+      "season": "Winter",
+      "actual": 46.0,
+      "xgb": 73.0,
+      "rf": 85.3,
+      "lstm": 90.6,
+      "persistence": 58.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-03-08",
+      "season": "Summer",
+      "actual": 121.0,
+      "xgb": 117.0,
+      "rf": 119.7,
+      "lstm": 133.0,
+      "persistence": 122.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-01",
+      "season": "Summer",
+      "actual": 78.0,
+      "xgb": 82.4,
+      "rf": 75.5,
+      "lstm": 103.4,
+      "persistence": 80.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-04-23",
+      "season": "Summer",
+      "actual": 142.0,
+      "xgb": 143.2,
+      "rf": 148.7,
+      "lstm": 154.7,
+      "persistence": 112.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-03-27",
+      "season": "Summer",
+      "actual": 90.0,
+      "xgb": 96.2,
+      "rf": 93.5,
+      "lstm": 92.2,
+      "persistence": 91.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-05-31",
+      "season": "Summer",
+      "actual": 19.0,
+      "xgb": 43.0,
+      "rf": 39.2,
+      "lstm": 90.7,
+      "persistence": 19.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-02-28",
+      "season": "Winter",
+      "actual": 108.0,
+      "xgb": 135.0,
+      "rf": 136.7,
+      "lstm": 132.2,
+      "persistence": 128.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-03-03",
+      "season": "Summer",
+      "actual": 107.0,
+      "xgb": 96.2,
+      "rf": 98.7,
+      "lstm": 84.8,
+      "persistence": 100.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-01-25",
+      "season": "Winter",
+      "actual": 97.0,
+      "xgb": 101.0,
+      "rf": 104.2,
+      "lstm": 110.4,
+      "persistence": 100.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-03-24",
+      "season": "Summer",
+      "actual": 252.0,
+      "xgb": 108.4,
+      "rf": 109.1,
+      "lstm": 115.4,
+      "persistence": 122.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-03-22",
+      "season": "Summer",
+      "actual": 65.0,
+      "xgb": 65.8,
+      "rf": 68.2,
+      "lstm": 61.5,
+      "persistence": 66.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-02-21",
+      "season": "Winter",
+      "actual": 141.0,
+      "xgb": 138.9,
+      "rf": 136.2,
+      "lstm": 148.2,
+      "persistence": 127.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-04-26",
+      "season": "Summer",
+      "actual": 117.0,
+      "xgb": 103.8,
+      "rf": 98.9,
+      "lstm": 113.6,
+      "persistence": 101.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-01-02",
+      "season": "Winter",
+      "actual": 390.0,
+      "xgb": 406.2,
+      "rf": 406.8,
+      "lstm": null,
+      "persistence": 419.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-01-07",
+      "season": "Winter",
+      "actual": 73.0,
+      "xgb": 79.3,
+      "rf": 77.5,
+      "lstm": 84.3,
+      "persistence": 75.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-06-08",
+      "season": "Monsoon",
+      "actual": 58.0,
+      "xgb": 57.1,
+      "rf": 58.5,
+      "lstm": 47.9,
+      "persistence": 55.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-05-17",
+      "season": "Summer",
+      "actual": 50.0,
+      "xgb": 47.9,
+      "rf": 47.3,
+      "lstm": 59.4,
+      "persistence": 49.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-06-07",
+      "season": "Monsoon",
+      "actual": 61.0,
+      "xgb": 55.7,
+      "rf": 51.7,
+      "lstm": 49.0,
+      "persistence": 53.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-04-02",
+      "season": "Summer",
+      "actual": 100.0,
+      "xgb": 96.4,
+      "rf": 97.9,
+      "lstm": 99.4,
+      "persistence": 100.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-01-27",
+      "season": "Winter",
+      "actual": 94.0,
+      "xgb": 107.5,
+      "rf": 107.3,
+      "lstm": 97.0,
+      "persistence": 115.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 300.0,
+      "xgb": 275.4,
+      "rf": 271.7,
+      "lstm": 264.3,
+      "persistence": 224.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-01-30",
+      "season": "Winter",
+      "actual": 103.0,
+      "xgb": 120.7,
+      "rf": 122.6,
+      "lstm": 143.7,
+      "persistence": 137.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-02-18",
+      "season": "Winter",
+      "actual": 182.0,
+      "xgb": 145.9,
+      "rf": 144.9,
+      "lstm": 147.4,
+      "persistence": 149.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-01-24",
+      "season": "Winter",
+      "actual": 98.0,
+      "xgb": 108.4,
+      "rf": 110.4,
+      "lstm": 114.9,
+      "persistence": 101.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-06-09",
+      "season": "Monsoon",
+      "actual": 19.0,
+      "xgb": 40.3,
+      "rf": 40.8,
+      "lstm": 77.5,
+      "persistence": 23.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-04-23",
+      "season": "Summer",
+      "actual": 118.0,
+      "xgb": 118.4,
+      "rf": 121.5,
+      "lstm": 139.6,
+      "persistence": 122.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-06-17",
+      "season": "Monsoon",
+      "actual": 31.0,
+      "xgb": 39.9,
+      "rf": 38.5,
+      "lstm": 51.8,
+      "persistence": 35.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-05-21",
+      "season": "Summer",
+      "actual": 142.0,
+      "xgb": 134.7,
+      "rf": 138.4,
+      "lstm": 151.4,
+      "persistence": 130.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-02-20",
+      "season": "Winter",
+      "actual": 67.0,
+      "xgb": 86.8,
+      "rf": 87.6,
+      "lstm": 94.1,
+      "persistence": 77.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-05-13",
+      "season": "Summer",
+      "actual": 176.0,
+      "xgb": 132.8,
+      "rf": 142.9,
+      "lstm": 149.3,
+      "persistence": 146.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-05-27",
+      "season": "Summer",
+      "actual": 56.0,
+      "xgb": 58.2,
+      "rf": 59.6,
+      "lstm": 65.5,
+      "persistence": 59.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-04-11",
+      "season": "Summer",
+      "actual": 44.0,
+      "xgb": 49.3,
+      "rf": 46.8,
+      "lstm": 39.2,
+      "persistence": 42.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-03-06",
+      "season": "Summer",
+      "actual": 359.0,
+      "xgb": 298.3,
+      "rf": 319.1,
+      "lstm": 356.6,
+      "persistence": 308.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-04-21",
+      "season": "Summer",
+      "actual": 48.0,
+      "xgb": 51.6,
+      "rf": 53.2,
+      "lstm": null,
+      "persistence": 47.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-02-21",
+      "season": "Winter",
+      "actual": 201.0,
+      "xgb": 258.0,
+      "rf": 267.0,
+      "lstm": 263.1,
+      "persistence": 253.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-27",
+      "season": "Summer",
+      "actual": 55.0,
+      "xgb": 59.9,
+      "rf": 59.8,
+      "lstm": 63.9,
+      "persistence": 57.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-03-11",
+      "season": "Summer",
+      "actual": 61.0,
+      "xgb": 70.2,
+      "rf": 70.9,
+      "lstm": 63.7,
+      "persistence": 64.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-06-26",
+      "season": "Monsoon",
+      "actual": 51.0,
+      "xgb": 54.9,
+      "rf": 57.1,
+      "lstm": 62.8,
+      "persistence": 58.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-01-30",
+      "season": "Winter",
+      "actual": 55.0,
+      "xgb": 82.6,
+      "rf": 77.8,
+      "lstm": 83.6,
+      "persistence": 76.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-01-11",
+      "season": "Winter",
+      "actual": 352.0,
+      "xgb": 325.3,
+      "rf": 327.6,
+      "lstm": 324.9,
+      "persistence": 309.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-02-20",
+      "season": "Winter",
+      "actual": 407.0,
+      "xgb": 508.7,
+      "rf": 503.1,
+      "lstm": 512.2,
+      "persistence": 493.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-02-24",
+      "season": "Winter",
+      "actual": 244.0,
+      "xgb": 160.7,
+      "rf": 169.7,
+      "lstm": 195.7,
+      "persistence": 169.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-01-19",
+      "season": "Winter",
+      "actual": 205.0,
+      "xgb": 210.4,
+      "rf": 207.9,
+      "lstm": 221.5,
+      "persistence": 213.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-01-08",
+      "season": "Winter",
+      "actual": 247.0,
+      "xgb": 305.2,
+      "rf": 328.5,
+      "lstm": 323.0,
+      "persistence": 344.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-11",
+      "season": "Summer",
+      "actual": 62.0,
+      "xgb": 82.2,
+      "rf": 79.6,
+      "lstm": 64.4,
+      "persistence": 92.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-03-18",
+      "season": "Summer",
+      "actual": 257.0,
+      "xgb": 238.6,
+      "rf": 234.5,
+      "lstm": 252.2,
+      "persistence": 228.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-02-02",
+      "season": "Winter",
+      "actual": 72.0,
+      "xgb": 71.1,
+      "rf": 71.2,
+      "lstm": 63.9,
+      "persistence": 70.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-04-04",
+      "season": "Summer",
+      "actual": 54.0,
+      "xgb": 69.8,
+      "rf": 70.1,
+      "lstm": 61.6,
+      "persistence": 71.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-03-02",
+      "season": "Summer",
+      "actual": 63.0,
+      "xgb": 65.4,
+      "rf": 71.7,
+      "lstm": 131.6,
+      "persistence": 60.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-06-12",
+      "season": "Monsoon",
+      "actual": 19.0,
+      "xgb": 42.9,
+      "rf": 39.8,
+      "lstm": 82.4,
+      "persistence": 19.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-02-04",
+      "season": "Winter",
+      "actual": 118.0,
+      "xgb": 131.4,
+      "rf": 137.4,
+      "lstm": 147.9,
+      "persistence": 191.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-02-26",
+      "season": "Winter",
+      "actual": 60.0,
+      "xgb": 54.2,
+      "rf": 49.8,
+      "lstm": 118.5,
+      "persistence": 46.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-04-13",
+      "season": "Summer",
+      "actual": 65.0,
+      "xgb": 66.5,
+      "rf": 64.1,
+      "lstm": 54.9,
+      "persistence": 64.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-01-02",
+      "season": "Winter",
+      "actual": 97.0,
+      "xgb": 95.1,
+      "rf": 98.6,
+      "lstm": null,
+      "persistence": 94.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-06-08",
+      "season": "Monsoon",
+      "actual": 96.1,
+      "xgb": 109.9,
+      "rf": 110.9,
+      "lstm": 110.8,
+      "persistence": 95.5
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-05-02",
+      "season": "Summer",
+      "actual": 71.0,
+      "xgb": 69.6,
+      "rf": 73.4,
+      "lstm": 56.0,
+      "persistence": 70.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-20",
+      "season": "Summer",
+      "actual": 91.0,
+      "xgb": 87.6,
+      "rf": 89.1,
+      "lstm": 89.2,
+      "persistence": 95.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-05-07",
+      "season": "Summer",
+      "actual": 64.0,
+      "xgb": 62.5,
+      "rf": 59.0,
+      "lstm": 57.8,
+      "persistence": 56.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-06-15",
+      "season": "Monsoon",
+      "actual": 100.0,
+      "xgb": 85.6,
+      "rf": 88.6,
+      "lstm": 82.7,
+      "persistence": 81.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-26",
+      "season": "Winter",
+      "actual": 128.0,
+      "xgb": 125.5,
+      "rf": 124.2,
+      "lstm": 129.3,
+      "persistence": 131.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-03-31",
+      "season": "Summer",
+      "actual": 132.0,
+      "xgb": 118.5,
+      "rf": 121.9,
+      "lstm": 125.9,
+      "persistence": 133.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-01-12",
+      "season": "Winter",
+      "actual": 328.0,
+      "xgb": 308.3,
+      "rf": 312.9,
+      "lstm": 310.5,
+      "persistence": 311.0
+    },
+    {
+      "city": "Mumbai",
+      "date": "2020-06-16",
+      "season": "Monsoon",
+      "actual": 46.0,
+      "xgb": 52.8,
+      "rf": 52.9,
+      "lstm": 51.8,
+      "persistence": 54.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-03-02",
+      "season": "Summer",
+      "actual": 111.0,
+      "xgb": 110.8,
+      "rf": 113.5,
+      "lstm": 116.0,
+      "persistence": 122.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-03-08",
+      "season": "Summer",
+      "actual": 152.0,
+      "xgb": 120.3,
+      "rf": 118.6,
+      "lstm": 173.7,
+      "persistence": 138.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-05-30",
+      "season": "Summer",
+      "actual": 19.0,
+      "xgb": 41.8,
+      "rf": 39.0,
+      "lstm": 90.7,
+      "persistence": 20.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-02-07",
+      "season": "Winter",
+      "actual": 79.0,
+      "xgb": 111.6,
+      "rf": 109.2,
+      "lstm": 105.1,
+      "persistence": 136.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-02-23",
+      "season": "Winter",
+      "actual": 86.0,
+      "xgb": 84.7,
+      "rf": 85.0,
+      "lstm": 75.2,
+      "persistence": 89.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-04-07",
+      "season": "Summer",
+      "actual": 78.0,
+      "xgb": 84.6,
+      "rf": 83.2,
+      "lstm": 96.0,
+      "persistence": 80.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-01-15",
+      "season": "Winter",
+      "actual": 160.0,
+      "xgb": 191.7,
+      "rf": 185.4,
+      "lstm": 219.5,
+      "persistence": 258.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-02-28",
+      "season": "Winter",
+      "actual": 95.0,
+      "xgb": 101.3,
+      "rf": 104.2,
+      "lstm": 97.8,
+      "persistence": 98.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-04-23",
+      "season": "Summer",
+      "actual": 68.0,
+      "xgb": 64.5,
+      "rf": 60.6,
+      "lstm": null,
+      "persistence": 56.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-04-14",
+      "season": "Summer",
+      "actual": 59.0,
+      "xgb": 61.3,
+      "rf": 65.7,
+      "lstm": 82.6,
+      "persistence": 56.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-05-09",
+      "season": "Summer",
+      "actual": 125.0,
+      "xgb": 120.2,
+      "rf": 125.5,
+      "lstm": 119.4,
+      "persistence": 122.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-04-15",
+      "season": "Summer",
+      "actual": 66.0,
+      "xgb": 79.0,
+      "rf": 72.6,
+      "lstm": 74.4,
+      "persistence": 74.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-06-14",
+      "season": "Monsoon",
+      "actual": 27.0,
+      "xgb": 42.9,
+      "rf": 39.4,
+      "lstm": 20.6,
+      "persistence": 27.0
+    },
+    {
+      "city": "Chandigarh",
+      "date": "2020-01-26",
+      "season": "Winter",
+      "actual": 93.0,
+      "xgb": 124.1,
+      "rf": 122.2,
+      "lstm": 126.9,
+      "persistence": 117.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-04-11",
+      "season": "Summer",
+      "actual": 163.0,
+      "xgb": 149.2,
+      "rf": 150.2,
+      "lstm": 143.5,
+      "persistence": 146.0
+    },
+    {
+      "city": "Gurugram",
+      "date": "2020-04-14",
+      "season": "Summer",
+      "actual": 138.0,
+      "xgb": 121.7,
+      "rf": 124.2,
+      "lstm": 132.7,
+      "persistence": 122.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-02-03",
+      "season": "Winter",
+      "actual": 92.0,
+      "xgb": 88.0,
+      "rf": 88.3,
+      "lstm": null,
+      "persistence": 80.0
+    },
+    {
+      "city": "Delhi",
+      "date": "2020-04-23",
+      "season": "Summer",
+      "actual": 143.0,
+      "xgb": 128.8,
+      "rf": 122.5,
+      "lstm": 140.6,
+      "persistence": 129.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-06-12",
+      "season": "Monsoon",
+      "actual": 108.0,
+      "xgb": 106.2,
+      "rf": 103.6,
+      "lstm": 115.2,
+      "persistence": 103.0
+    },
+    {
+      "city": "Guwahati",
+      "date": "2020-01-05",
+      "season": "Winter",
+      "actual": 170.0,
+      "xgb": 228.5,
+      "rf": 223.0,
+      "lstm": null,
+      "persistence": 284.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-02-15",
+      "season": "Winter",
+      "actual": 140.0,
+      "xgb": 137.5,
+      "rf": 138.9,
+      "lstm": 141.4,
+      "persistence": 154.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-06-20",
+      "season": "Monsoon",
+      "actual": 33.0,
+      "xgb": 49.9,
+      "rf": 46.2,
+      "lstm": 85.7,
+      "persistence": 43.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-03-23",
+      "season": "Summer",
+      "actual": 92.0,
+      "xgb": 102.0,
+      "rf": 98.9,
+      "lstm": 111.2,
+      "persistence": 90.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-05-08",
+      "season": "Summer",
+      "actual": 95.0,
+      "xgb": 113.3,
+      "rf": 106.6,
+      "lstm": 118.6,
+      "persistence": 103.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-05-23",
+      "season": "Summer",
+      "actual": 134.0,
+      "xgb": 131.7,
+      "rf": 131.4,
+      "lstm": 127.8,
+      "persistence": 164.0
+    },
+    {
+      "city": "Chennai",
+      "date": "2020-06-18",
+      "season": "Monsoon",
+      "actual": 109.0,
+      "xgb": 105.0,
+      "rf": 99.6,
+      "lstm": 100.7,
+      "persistence": 112.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-01-23",
+      "season": "Winter",
+      "actual": 106.0,
+      "xgb": 96.9,
+      "rf": 97.3,
+      "lstm": 98.0,
+      "persistence": 97.0
+    },
+    {
+      "city": "Kochi",
+      "date": "2020-04-13",
+      "season": "Summer",
+      "actual": 87.0,
+      "xgb": 85.3,
+      "rf": 82.0,
+      "lstm": 87.7,
+      "persistence": 85.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 89.0,
+      "xgb": 81.6,
+      "rf": 83.2,
+      "lstm": 72.3,
+      "persistence": 79.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-02-15",
+      "season": "Winter",
+      "actual": 219.0,
+      "xgb": 165.1,
+      "rf": 162.6,
+      "lstm": 195.5,
+      "persistence": 185.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-05-12",
+      "season": "Summer",
+      "actual": 48.0,
+      "xgb": 42.8,
+      "rf": 44.2,
+      "lstm": null,
+      "persistence": 37.0
+    },
+    {
+      "city": "Patna",
+      "date": "2020-02-08",
+      "season": "Winter",
+      "actual": 218.0,
+      "xgb": 230.7,
+      "rf": 220.1,
+      "lstm": 265.9,
+      "persistence": 230.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-01-23",
+      "season": "Winter",
+      "actual": 78.0,
+      "xgb": 71.7,
+      "rf": 69.5,
+      "lstm": null,
+      "persistence": 73.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-02-14",
+      "season": "Winter",
+      "actual": 140.0,
+      "xgb": 201.7,
+      "rf": 200.5,
+      "lstm": 215.6,
+      "persistence": 235.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-04-25",
+      "season": "Summer",
+      "actual": 56.0,
+      "xgb": 49.3,
+      "rf": 53.0,
+      "lstm": 41.2,
+      "persistence": 43.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-03-01",
+      "season": "Summer",
+      "actual": 194.0,
+      "xgb": 179.4,
+      "rf": 180.1,
+      "lstm": 176.4,
+      "persistence": 155.0
+    },
+    {
+      "city": "Amaravati",
+      "date": "2020-05-22",
+      "season": "Summer",
+      "actual": 88.0,
+      "xgb": 96.9,
+      "rf": 101.7,
+      "lstm": 94.4,
+      "persistence": 103.0
+    },
+    {
+      "city": "Hyderabad",
+      "date": "2020-01-28",
+      "season": "Winter",
+      "actual": 128.0,
+      "xgb": 102.5,
+      "rf": 109.2,
+      "lstm": 102.5,
+      "persistence": 107.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-06-29",
+      "season": "Monsoon",
+      "actual": 109.0,
+      "xgb": 103.0,
+      "rf": 106.4,
+      "lstm": 102.3,
+      "persistence": 109.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-03-04",
+      "season": "Summer",
+      "actual": 110.0,
+      "xgb": 103.7,
+      "rf": 108.2,
+      "lstm": 99.1,
+      "persistence": 107.0
+    },
+    {
+      "city": "Jaipur",
+      "date": "2020-03-14",
+      "season": "Summer",
+      "actual": 132.0,
+      "xgb": 141.3,
+      "rf": 149.2,
+      "lstm": 133.8,
+      "persistence": 199.0
+    },
+    {
+      "city": "Visakhapatnam",
+      "date": "2020-03-14",
+      "season": "Summer",
+      "actual": 97.0,
+      "xgb": 83.8,
+      "rf": 86.0,
+      "lstm": 64.0,
+      "persistence": 82.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-04-22",
+      "season": "Summer",
+      "actual": 56.0,
+      "xgb": 61.1,
+      "rf": 58.6,
+      "lstm": null,
+      "persistence": 48.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-02-19",
+      "season": "Winter",
+      "actual": 256.0,
+      "xgb": 239.2,
+      "rf": 249.0,
+      "lstm": 253.1,
+      "persistence": 230.0
+    },
+    {
+      "city": "Thiruvananthapuram",
+      "date": "2020-01-08",
+      "season": "Winter",
+      "actual": 74.0,
+      "xgb": 69.4,
+      "rf": 72.8,
+      "lstm": 72.5,
+      "persistence": 73.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-01-10",
+      "season": "Winter",
+      "actual": 290.0,
+      "xgb": 231.9,
+      "rf": 246.3,
+      "lstm": 239.6,
+      "persistence": 272.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-03-20",
+      "season": "Summer",
+      "actual": 118.0,
+      "xgb": 121.3,
+      "rf": 121.6,
+      "lstm": 109.5,
+      "persistence": 121.0
+    },
+    {
+      "city": "Bhopal",
+      "date": "2020-06-24",
+      "season": "Monsoon",
+      "actual": 55.0,
+      "xgb": 59.8,
+      "rf": 64.9,
+      "lstm": 50.1,
+      "persistence": 64.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-03-20",
+      "season": "Summer",
+      "actual": 97.0,
+      "xgb": 83.6,
+      "rf": 88.9,
+      "lstm": 130.5,
+      "persistence": 86.0
+    },
+    {
+      "city": "Ernakulam",
+      "date": "2020-06-25",
+      "season": "Monsoon",
+      "actual": 104.0,
+      "xgb": 96.7,
+      "rf": 102.9,
+      "lstm": 92.1,
+      "persistence": 106.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-04-10",
+      "season": "Summer",
+      "actual": 222.0,
+      "xgb": 198.1,
+      "rf": 187.6,
+      "lstm": 187.3,
+      "persistence": 236.0
+    },
+    {
+      "city": "Talcher",
+      "date": "2020-05-23",
+      "season": "Summer",
+      "actual": 79.0,
+      "xgb": 81.7,
+      "rf": 83.4,
+      "lstm": 78.1,
+      "persistence": 78.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-06-28",
+      "season": "Monsoon",
+      "actual": 49.0,
+      "xgb": 82.5,
+      "rf": 82.4,
+      "lstm": 79.4,
+      "persistence": 85.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-04-25",
+      "season": "Summer",
+      "actual": 95.0,
+      "xgb": 116.9,
+      "rf": 115.8,
+      "lstm": 119.4,
+      "persistence": 120.0
+    },
+    {
+      "city": "Kolkata",
+      "date": "2020-05-04",
+      "season": "Summer",
+      "actual": 50.0,
+      "xgb": 53.3,
+      "rf": 54.4,
+      "lstm": 74.6,
+      "persistence": 50.0
+    },
+    {
+      "city": "Jorapokhar",
+      "date": "2020-05-31",
+      "season": "Summer",
+      "actual": 145.0,
+      "xgb": 115.4,
+      "rf": 123.3,
+      "lstm": 109.1,
+      "persistence": 139.0
+    },
+    {
+      "city": "Bengaluru",
+      "date": "2020-06-29",
+      "season": "Monsoon",
+      "actual": 63.0,
+      "xgb": 61.9,
+      "rf": 64.5,
+      "lstm": 62.1,
+      "persistence": 65.0
+    },
+    {
+      "city": "Brajrajnagar",
+      "date": "2020-01-27",
+      "season": "Winter",
+      "actual": 139.0,
+      "xgb": 158.6,
+      "rf": 164.5,
+      "lstm": null,
+      "persistence": 112.0
+    },
+    {
+      "city": "Amritsar",
+      "date": "2020-01-08",
+      "season": "Winter",
+      "actual": 66.0,
+      "xgb": 60.5,
+      "rf": 54.7,
+      "lstm": 69.4,
+      "persistence": 46.0
+    },
+    {
+      "city": "Ahmedabad",
+      "date": "2020-03-05",
+      "season": "Summer",
+      "actual": 308.0,
+      "xgb": 288.9,
+      "rf": 294.8,
+      "lstm": 313.4,
+      "persistence": 261.0
+    },
+    {
+      "city": "Coimbatore",
+      "date": "2020-03-21",
+      "season": "Summer",
+      "actual": 73.7,
+      "xgb": 68.9,
+      "rf": 73.6,
+      "lstm": 65.7,
+      "persistence": 72.0
+    },
+    {
+      "city": "Shillong",
+      "date": "2020-03-08",
+      "season": "Summer",
+      "actual": 65.0,
+      "xgb": 69.1,
+      "rf": 72.9,
+      "lstm": 110.0,
+      "persistence": 73.0
+    },
+    {
+      "city": "Aizawl",
+      "date": "2020-04-10",
+      "season": "Summer",
+      "actual": 55.0,
+      "xgb": 67.3,
+      "rf": 65.6,
+      "lstm": 108.8,
+      "persistence": 64.0
+    },
+    {
+      "city": "Lucknow",
+      "date": "2020-03-06",
+      "season": "Summer",
+      "actual": 80.0,
+      "xgb": 102.3,
+      "rf": 103.1,
+      "lstm": 107.6,
+      "persistence": 125.0
+    }
+  ],
+  "global_shap_top_10": [
+    {
+      "feature": "aqi_t",
+      "label": "today's AQI",
+      "mean_abs_shap": 42.428,
+      "mean_signed_shap": -3.858
+    },
+    {
+      "feature": "pm25_t",
+      "label": "today's PM2.5 concentration",
+      "mean_abs_shap": 13.023,
+      "mean_signed_shap": -0.295
+    },
+    {
+      "feature": "aqi_roll_mean_7",
+      "label": "7-day average AQI",
+      "mean_abs_shap": 9.201,
+      "mean_signed_shap": -1.705
+    },
+    {
+      "feature": "aqi_roll_mean_3",
+      "label": "3-day average AQI",
+      "mean_abs_shap": 6.499,
+      "mean_signed_shap": -0.538
+    },
+    {
+      "feature": "pm25_delta_1d",
+      "label": "24-hour PM2.5 change",
+      "mean_abs_shap": 4.727,
+      "mean_signed_shap": 0.212
+    },
+    {
+      "feature": "co_t",
+      "label": "today's CO level",
+      "mean_abs_shap": 4.473,
+      "mean_signed_shap": -0.392
+    },
+    {
+      "feature": "rainfall",
+      "label": "daily rainfall",
+      "mean_abs_shap": 3.381,
+      "mean_signed_shap": -0.076
+    },
+    {
+      "feature": "pm10_t",
+      "label": "today's PM10 concentration",
+      "mean_abs_shap": 2.597,
+      "mean_signed_shap": 0.083
+    },
+    {
+      "feature": "aqi_lag_7",
+      "label": "AQI 7 days ago",
+      "mean_abs_shap": 1.21,
+      "mean_signed_shap": -0.173
+    },
+    {
+      "feature": "latitude",
+      "label": "city latitude",
+      "mean_abs_shap": 1.207,
+      "mean_signed_shap": 0.185
+    }
+  ],
+  "limitations": [
+    "Historical training data spans 2015\u2013July 2020; sudden policy shocks (e.g. COVID-19 lockdowns) and hyper-local firework spikes (Diwali) induce temporary distribution shifts.",
+    "Several newer monitoring cities (Aizawl, Bhopal, Chandigarh, Ernakulam, Kochi) began reporting in 2019\u20132020, giving zero 2015\u20132018 training history for those specific locations.",
+    "Daily city-level averages smooth sharp intra-day rush-hour peaks and local roadside hotspots; CPCB official AQI uses 8-hour rolling maxima for CO/O3.",
+    "External live weather/AQ API calls depend on network availability; when offline, AirSense cleanly falls back to CAMS NetCDF 0.4\u00b0/1.2\u00b0 gridded forecasts and SQLite history."
+  ]
+}

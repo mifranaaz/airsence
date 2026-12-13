@@ -1,0 +1,270 @@
+{
+  "model_file": "C:\\Users\\ASUS\\Desktop\\air_new\\airsense\\models\\xgb_t1.joblib",
+  "sample_size": 1000,
+  "global_importance": [
+    {
+      "feature": "aqi_t",
+      "label": "today's AQI",
+      "mean_abs_shap": 42.428,
+      "mean_signed_shap": -3.858
+    },
+    {
+      "feature": "pm25_t",
+      "label": "today's PM2.5 concentration",
+      "mean_abs_shap": 13.023,
+      "mean_signed_shap": -0.295
+    },
+    {
+      "feature": "aqi_roll_mean_7",
+      "label": "7-day average AQI",
+      "mean_abs_shap": 9.201,
+      "mean_signed_shap": -1.705
+    },
+    {
+      "feature": "aqi_roll_mean_3",
+      "label": "3-day average AQI",
+      "mean_abs_shap": 6.499,
+      "mean_signed_shap": -0.538
+    },
+    {
+      "feature": "pm25_delta_1d",
+      "label": "24-hour PM2.5 change",
+      "mean_abs_shap": 4.727,
+      "mean_signed_shap": 0.212
+    },
+    {
+      "feature": "co_t",
+      "label": "today's CO level",
+      "mean_abs_shap": 4.473,
+      "mean_signed_shap": -0.392
+    },
+    {
+      "feature": "rainfall",
+      "label": "daily rainfall",
+      "mean_abs_shap": 3.381,
+      "mean_signed_shap": -0.076
+    },
+    {
+      "feature": "pm10_t",
+      "label": "today's PM10 concentration",
+      "mean_abs_shap": 2.597,
+      "mean_signed_shap": 0.083
+    },
+    {
+      "feature": "aqi_lag_7",
+      "label": "AQI 7 days ago",
+      "mean_abs_shap": 1.21,
+      "mean_signed_shap": -0.173
+    },
+    {
+      "feature": "latitude",
+      "label": "city latitude",
+      "mean_abs_shap": 1.207,
+      "mean_signed_shap": 0.185
+    },
+    {
+      "feature": "aqi_delta_1d",
+      "label": "24-hour AQI momentum",
+      "mean_abs_shap": 1.196,
+      "mean_signed_shap": -0.125
+    },
+    {
+      "feature": "wind_speed",
+      "label": "wind speed",
+      "mean_abs_shap": 1.006,
+      "mean_signed_shap": 0.04
+    },
+    {
+      "feature": "aqi_lag_1",
+      "label": "yesterday's AQI",
+      "mean_abs_shap": 0.867,
+      "mean_signed_shap": 0.13
+    },
+    {
+      "feature": "no2_t",
+      "label": "today's NO2 level",
+      "mean_abs_shap": 0.761,
+      "mean_signed_shap": -0.247
+    },
+    {
+      "feature": "temp_humidity_index",
+      "label": "temperature-humidity coupling",
+      "mean_abs_shap": 0.702,
+      "mean_signed_shap": -0.021
+    },
+    {
+      "feature": "surface_pressure",
+      "label": "surface pressure",
+      "mean_abs_shap": 0.653,
+      "mean_signed_shap": -0.015
+    },
+    {
+      "feature": "o3_t",
+      "label": "today's Ozone level",
+      "mean_abs_shap": 0.595,
+      "mean_signed_shap": -0.08
+    },
+    {
+      "feature": "so2_t",
+      "label": "today's SO2 level",
+      "mean_abs_shap": 0.528,
+      "mean_signed_shap": 0.096
+    },
+    {
+      "feature": "longitude",
+      "label": "city longitude",
+      "mean_abs_shap": 0.505,
+      "mean_signed_shap": -0.08
+    },
+    {
+      "feature": "pm25_lag_2",
+      "label": "PM2.5 2 days ago",
+      "mean_abs_shap": 0.398,
+      "mean_signed_shap": 0.026
+    },
+    {
+      "feature": "humidity",
+      "label": "relative humidity",
+      "mean_abs_shap": 0.334,
+      "mean_signed_shap": -0.02
+    },
+    {
+      "feature": "pm25_roll_mean_7",
+      "label": "7-day average PM2.5",
+      "mean_abs_shap": 0.29,
+      "mean_signed_shap": 0.003
+    },
+    {
+      "feature": "day_of_week",
+      "label": "day of week",
+      "mean_abs_shap": 0.283,
+      "mean_signed_shap": -0.006
+    },
+    {
+      "feature": "pm25_lag_1",
+      "label": "yesterday's PM2.5",
+      "mean_abs_shap": 0.251,
+      "mean_signed_shap": -0.039
+    },
+    {
+      "feature": "pm25_lag_3",
+      "label": "PM2.5 3 days ago",
+      "mean_abs_shap": 0.227,
+      "mean_signed_shap": -0.007
+    },
+    {
+      "feature": "aqi_lag_2",
+      "label": "AQI 2 days ago",
+      "mean_abs_shap": 0.215,
+      "mean_signed_shap": -0.159
+    },
+    {
+      "feature": "crop_burning_flag",
+      "label": "North India stubble-burning season",
+      "mean_abs_shap": 0.134,
+      "mean_signed_shap": -0.019
+    },
+    {
+      "feature": "aqi_roll_std_7",
+      "label": "7-day AQI volatility",
+      "mean_abs_shap": 0.128,
+      "mean_signed_shap": -0.031
+    },
+    {
+      "feature": "pm25_roll_mean_3",
+      "label": "3-day average PM2.5",
+      "mean_abs_shap": 0.125,
+      "mean_signed_shap": -0.035
+    },
+    {
+      "feature": "aqi_lag_3",
+      "label": "AQI 3 days ago",
+      "mean_abs_shap": 0.116,
+      "mean_signed_shap": -0.007
+    },
+    {
+      "feature": "low_wind_high_humidity",
+      "label": "low wind combined with high humidity",
+      "mean_abs_shap": 0.114,
+      "mean_signed_shap": 0.009
+    },
+    {
+      "feature": "day_of_year",
+      "label": "day of year",
+      "mean_abs_shap": 0.085,
+      "mean_signed_shap": -0.013
+    },
+    {
+      "feature": "pm25_lag_7",
+      "label": "PM2.5 7 days ago",
+      "mean_abs_shap": 0.08,
+      "mean_signed_shap": -0.053
+    },
+    {
+      "feature": "temperature",
+      "label": "ambient temperature",
+      "mean_abs_shap": 0.078,
+      "mean_signed_shap": 0.009
+    },
+    {
+      "feature": "is_north_india",
+      "label": "Indo-Gangetic plain location",
+      "mean_abs_shap": 0.06,
+      "mean_signed_shap": 0.003
+    },
+    {
+      "feature": "rain_washout_flag",
+      "label": "wet deposition from rainfall",
+      "mean_abs_shap": 0.059,
+      "mean_signed_shap": -0.021
+    },
+    {
+      "feature": "region_code",
+      "label": "geographic region",
+      "mean_abs_shap": 0.051,
+      "mean_signed_shap": -0.03
+    },
+    {
+      "feature": "festival_flag",
+      "label": "Diwali festival period",
+      "mean_abs_shap": 0.041,
+      "mean_signed_shap": 0.001
+    },
+    {
+      "feature": "month_cos",
+      "label": "seasonal cycle (cos)",
+      "mean_abs_shap": 0.025,
+      "mean_signed_shap": -0.008
+    },
+    {
+      "feature": "month_sin",
+      "label": "seasonal cycle (sin)",
+      "mean_abs_shap": 0.022,
+      "mean_signed_shap": -0.002
+    },
+    {
+      "feature": "month",
+      "label": "calendar month",
+      "mean_abs_shap": 0.011,
+      "mean_signed_shap": -0.002
+    },
+    {
+      "feature": "season_code",
+      "label": "meteorological season",
+      "mean_abs_shap": 0.006,
+      "mean_signed_shap": 0.0
+    },
+    {
+      "feature": "is_weekend",
+      "label": "weekend traffic effect",
+      "mean_abs_shap": 0.001,
+      "mean_signed_shap": -0.0
+    },
+    {
+      "feature": "stagnation_flag",
+      "label": "stagnant atmospheric inversion",
+      "mean_abs_shap": 0.001,
+      "mean_signed_shap": -0.0
+    }
+  ]
+}
