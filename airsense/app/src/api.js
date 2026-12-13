@@ -1,5 +1,4 @@
-const API_BASE = import.meta?.env?.VITE_API_BASE
-  ?? (typeof window !== 'undefined' && window.location.port === '5173' ? '/api' : '');
+const API_BASE = import.meta?.env?.VITE_API_BASE || '/api';
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, {

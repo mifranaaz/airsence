@@ -1,8 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import esbuild from 'esbuild';
 
-const root = path.resolve(import.meta.dirname);
+const root = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(root, 'dist');
 const assetsDir = path.join(distDir, 'assets');
 fs.mkdirSync(assetsDir, { recursive: true });

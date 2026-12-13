@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 import joblib
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import APIRouter, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -123,6 +123,8 @@ app.add_middleware(
 
 if FIGURES_DIR.exists():
     app.mount("/figures", StaticFiles(directory=str(FIGURES_DIR)), name="figures")
+
+router = APIRouter()
 
 
 def _resolve_loc_or_404(
@@ -363,7 +365,7 @@ def _predict_all_models(current_state: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-@app.get("/health")
+@router.get("/health")
 def health() -> Dict[str, Any]:
     return {
         "status": "ok",
@@ -374,7 +376,7 @@ def health() -> Dict[str, Any]:
     }
 
 
-@app.get("/cities")
+@router.get("/cities")
 def list_cities() -> Dict[str, Any]:
     rows = get_all_cities_summary()
     cams_india = load_cams_dataset("india")
@@ -396,20 +398,20 @@ def list_cities() -> Dict[str, Any]:
     }
 
 
-@app.get("/search-location")
+@router.get("/search-location")
 def search_location(q: str = Query(min_length=1)) -> Dict[str, Any]:
     results = geocode_location(q, limit=6)
     return {"query": q, "count": len(results), "results": results}
 
 
-@app.get("/stations")
+@router.get("/stations")
 def city_stations(city: str = Query(default="Delhi")) -> Dict[str, Any]:
     loc = _resolve_loc_or_404(city)
     stations = get_city_stations(loc["name"]) if loc.get("is_dataset_city") else []
     return {"city": loc["name"], "count": len(stations), "stations": stations}
 
 
-@app.get("/current")
+@router.get("/current")
 def current_air_quality(
     city: str = Query(default="Delhi"),
     source: str = Query(default="auto"),
@@ -449,7 +451,7 @@ def current_air_quality(
     }
 
 
-@app.get("/forecast")
+@router.get("/forecast")
 def forecast_aqi(
     city: str = Query(default="Delhi"),
     model: str = Query(default="xgboost"),
@@ -526,7 +528,7 @@ def forecast_aqi(
     }
 
 
-@app.get("/explain")
+@router.get("/explain")
 def explain_forecast(
     city: str = Query(default="Delhi"),
     horizon: str = Query(default="24h"),
@@ -576,7 +578,7 @@ def explain_forecast(
     }
 
 
-@app.get("/advisory")
+@router.get("/advisory")
 def advisory_get(
     city: str = Query(default="Delhi"),
     profile: str = Query(default="general"),
@@ -604,7 +606,7 @@ def advisory_get(
     return res
 
 
-@app.post("/advisory")
+@router.post("/advisory")
 def advisory_post(req: AdvisoryRequest) -> Dict[str, Any]:
     st = _build_current_state(req.city or "Delhi", source=req.source, lat=req.lat, lon=req.lon)
     if req.aqi is None:
@@ -624,7 +626,7 @@ def advisory_post(req: AdvisoryRequest) -> Dict[str, Any]:
     return res
 
 
-@app.post("/calculate-aqi")
+@router.post("/calculate-aqi")
 def calculate_aqi_endpoint(req: CalculateAQIRequest) -> Dict[str, Any]:
     return compute_cpcb_aqi(
         {
@@ -640,7 +642,7 @@ def calculate_aqi_endpoint(req: CalculateAQIRequest) -> Dict[str, Any]:
     )
 
 
-@app.get("/trends")
+@router.get("/trends")
 def city_trends(
     city: str = Query(default="Delhi"),
     days: int = Query(default=365, ge=7, le=2200),
@@ -710,7 +712,7 @@ def city_trends(
     }
 
 
-@app.get("/cams-grid")
+@router.get("/cams-grid")
 def cams_grid(
     scope: str = Query(default="india"),
     step: int = Query(default=0, ge=0, le=8),
@@ -720,7 +722,7 @@ def cams_grid(
     return get_cams_grid_payload(scope=scope, step_index=step)
 
 
-@app.get("/evaluation")
+@router.get("/evaluation")
 def evaluation_overview() -> Dict[str, Any]:
     return {
         "evaluation": STATE["evaluation_report"],
@@ -728,20 +730,24 @@ def evaluation_overview() -> Dict[str, Any]:
     }
 
 
-@app.get("/forecast-logs")
+@router.get("/forecast-logs")
 def forecast_logs(limit: int = Query(default=10, ge=1, le=50)) -> Dict[str, Any]:
     return {"logs": get_recent_forecast_logs(limit=limit)}
 
 
-@app.get("/feedback")
+@router.get("/feedback")
 def feedback_list() -> Dict[str, Any]:
     return get_feedback_summary()
 
 
-@app.post("/feedback")
+@router.post("/feedback")
 def feedback_submit(req: FeedbackRequest) -> Dict[str, Any]:
     saved = save_feedback(req.model_dump())
     return {"status": "saved", "entry": saved, "summary": get_feedback_summary()["stats"]}
+
+
+app.include_router(router)
+app.include_router(router, prefix="/api")
 
 
 DIST_DIR = BASE_DIR / "app" / "dist"
